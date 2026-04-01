@@ -6,10 +6,10 @@ const supabase = require('../config/supabase');
 
 const router = express.Router();
 
-// Configurações da API Meta
-const WHATSAPP_API_VERSION = process.env.WHATSAPP_API_VERSION || 'v18.0';
-const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
-const ACCESS_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
+// Configurações da Z-API (Substituindo Meta)
+const ZAPI_INSTANCE = process.env.WHATSAPP_PHONE_NUMBER_ID; // Reaproveitando variável para Instance ID
+const ZAPI_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;        // Reaproveitando variável para Token
+const ZAPI_URL = `https://api.z-api.io/instances/${ZAPI_INSTANCE}/token/${ZAPI_TOKEN}`;
 
 // Schema de validação
 const messageSchema = Joi.object({
@@ -49,42 +49,26 @@ router.post('/send-message', authenticateToken, async (req, res, next) => {
       });
     }
 
-    let messageData;
+    let zapiEndpoint = `${ZAPI_URL}/send-text`;
+    let zapiPayload = {
+      phone: to,
+      message: message
+    };
 
-    if (type === 'text') {
-      messageData = {
-        messaging_product: 'whatsapp',
-        to: to,
-        type: 'text',
-        text: {
-          body: message
-        }
-      };
-    } else if (type === 'template') {
-      messageData = {
-        messaging_product: 'whatsapp',
-        to: to,
-        type: 'template',
-        template: {
-          name: template_name,
-          language: {
-            code: 'pt_BR'
-          }
-        }
-      };
+    if (type === 'media' || type === 'image') {
+       zapiEndpoint = `${ZAPI_URL}/send-image`;
+       zapiPayload = {
+         phone: to,
+         image: message // URL da imagem
+       };
     }
 
     try {
-      const response = await axios.post(
-        `https://graph.facebook.com/${WHATSAPP_API_VERSION}/${PHONE_NUMBER_ID}/messages`,
-        messageData,
-        {
-          headers: {
-            'Authorization': `Bearer ${ACCESS_TOKEN}`,
-            'Content-Type': 'application/json'
-          }
-        }
-      );
+      const response = await axios.post(zapiEndpoint, zapiPayload, {
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      const zapiMessageId = response.data.messageId || response.data.id;
 
       // Salvar mensagem no banco
       await supabase
@@ -92,7 +76,7 @@ router.post('/send-message', authenticateToken, async (req, res, next) => {
         .insert({
           empresa_id: req.user.empresa_id,
           user_id: req.user.id,
-          message_id: response.data.messages[0].id,
+          message_id: zapiMessageId,
           to: to,
           message: message,
           type: type,
@@ -103,7 +87,7 @@ router.post('/send-message', authenticateToken, async (req, res, next) => {
 
       res.json({
         success: true,
-        message_id: response.data.messages[0].id,
+        message_id: zapiMessageId,
         status: 'sent'
       });
 
@@ -136,62 +120,46 @@ router.post('/send-message', authenticateToken, async (req, res, next) => {
   }
 });
 
-// Webhook para receber mensagens do WhatsApp
+// Webhook para receber mensagens da Z-API
 router.post('/webhook', async (req, res) => {
   try {
     const data = req.body;
+    console.log('Webhook Z-API recebido:', JSON.stringify(data, null, 2));
 
-    // Verificar se é uma mensagem
-    if (data.object === 'whatsapp_business_account') {
-      for (const entry of data.entry) {
-        for (const change of entry.changes) {
-          if (change.field === 'messages') {
-            const messages = change.value.messages;
-            
-            for (const message of messages) {
-              if (message.type === 'text') {
-                const from = message.from;
-                const text = message.text.body;
-                const messageId = message.id;
-                const timestamp = message.timestamp;
+    // Z-API envia o tipo de evento no campo 'type' (ex: ReceivedMessage)
+    if (data.type === 'ReceivedMessage') {
+        const from = data.phone;
+        const text = data.text?.message || data.caption || "Mensagem de Mídia";
+        const messageId = data.messageId;
+        const instanceId = data.instanceId;
 
-                // Encontrar empresa pelo número de telefone
-                const { data: empresa } = await supabase
-                  .from('empresas')
-                  .select('id, nome')
-                  .eq('whatsapp_phone', from)
-                  .single();
+        // Encontrar empresa pelo instanceId (armazenado no banco)
+        const { data: empresa } = await supabase
+          .from('empresas')
+          .select('id, nome')
+          .eq('whatsapp_phone_id', instanceId) // Usando campo existente para instanceId
+          .single();
 
-                if (empresa) {
-                  // Salvar mensagem recebida
-                  await supabase
-                    .from('whatsapp_messages')
-                    .insert({
-                      empresa_id: empresa.id,
-                      message_id: messageId,
-                      from: from,
-                      message: text,
-                      type: 'text',
-                      status: 'received',
-                      direction: 'inbound',
-                      timestamp: new Date(parseInt(timestamp) * 1000).toISOString(),
-                      created_at: new Date().toISOString()
-                    });
-
-                  // Opcional: Processar com IA para resposta automática
-                  // Isso pode ser implementado como um job separado
-                }
-              }
-            }
-          }
+        if (empresa) {
+          await supabase
+            .from('whatsapp_messages')
+            .insert({
+              empresa_id: empresa.id,
+              message_id: messageId,
+              from: from,
+              message: text,
+              type: 'text',
+              status: 'received',
+              direction: 'inbound',
+              created_at: new Date().toISOString()
+            });
         }
-      }
     }
 
-    res.status(200).send('EVENT_RECEIVED');
+    res.status(200).send('OK');
 
   } catch (error) {
-    console.error('Erro no webhook WhatsApp:', error);
+    console.error('Erro no webhook Z-API:', error);
     res.status(500).send('ERROR');
   }
 });

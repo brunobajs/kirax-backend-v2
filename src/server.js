@@ -48,6 +48,43 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Problema 5: Rota de diagnóstico de variáveis de ambiente
+app.get('/api/debug/env-check', (req, res) => {
+  const criticalVars = [
+    'SUPABASE_URL', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_KEY', 
+    'JWT_SECRET', 'GEMINI_API_KEY', 'WHATSAPP_PHONE_NUMBER_ID', 
+    'WHATSAPP_ACCESS_TOKEN', 'WHATSAPP_WEBHOOK_VERIFY_TOKEN', 
+    'MERCADO_PAGO_ACCESS_TOKEN', 'FRONTEND_URL', 'ALLOWED_ORIGINS'
+  ];
+  
+  const status = {};
+  criticalVars.forEach(v => {
+    status[v] = !!process.env[v];
+  });
+  
+  res.json({
+    diagnostics: 'Environment Variable Check',
+    vars: status,
+    all_ok: criticalVars.every(v => !!process.env[v])
+  });
+});
+
+// --- Rota interna para o Problema 2 (Sessão de Onboarding) ---
+const jwt = require('jsonwebtoken');
+app.post('/api/auth/onboarding-session', (req, res) => {
+    const { empresa_id } = req.body;
+    if (!empresa_id) return res.status(400).json({ error: 'empresa_id obrigatório' });
+    
+    // Gera um token temporário com escopo de onboarding
+    const token = jwt.sign(
+        { id: 'onboarding_bot', empresa_id, role: 'technician' },
+        process.env.JWT_SECRET,
+        { expiresIn: '1h' }
+    );
+    
+    res.json({ token });
+});
+
 // Middleware de tratamento de erros
 app.use(errorHandler);
 

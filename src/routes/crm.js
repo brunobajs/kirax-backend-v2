@@ -393,4 +393,67 @@ router.get('/dashboard/stats', authenticateToken, async (req, res, next) => {
   }
 });
 
+// ===== ALIASES PARA COMPATIBILIDADE COM FRONTEND =====
+
+// Pipeline (Funil de Vendas)
+router.get('/pipeline', authenticateToken, async (req, res, next) => {
+  try {
+    const { data: deals, error } = await supabase
+      .from('deals')
+      .select(`
+        *,
+        leads (
+          nome,
+          email,
+          empresa
+        )
+      `)
+      .eq('empresa_id', req.user.empresa_id)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    res.json({ deals });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Despesas do Vendedor (Proxy para Finance)
+router.get('/expenses', authenticateToken, async (req, res, next) => {
+  try {
+    const { data: expenses, error } = await supabase
+      .from('transacoes')
+      .select(`
+        *,
+        usuarios (
+          nome
+        )
+      `)
+      .eq('empresa_id', req.user.empresa_id)
+      .eq('tipo', 'despesa')
+      .order('data_transacao', { ascending: false });
+
+    if (error) throw error;
+    res.json({ expenses });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Gestão de Cargas (Proxy para Logística)
+router.get('/cargas', authenticateToken, async (req, res, next) => {
+  try {
+    const { data: loads, error } = await supabase
+      .from('cargas')
+      .select('*')
+      .eq('empresa_id', req.user.empresa_id)
+      .order('updated_at', { ascending: false });
+
+    if (error) throw error;
+    res.json({ loads });
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;

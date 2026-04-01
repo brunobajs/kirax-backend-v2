@@ -9,6 +9,8 @@ const crmRoutes = require('./routes/crm');
 const aiRoutes = require('./routes/ai');
 const whatsappRoutes = require('./routes/whatsapp');
 const paymentRoutes = require('./routes/payment');
+const financeRoutes = require('./routes/finance');
+const logisticsRoutes = require('./routes/logistics');
 
 const errorHandler = require('./middleware/errorHandler');
 const rateLimiter = require('./middleware/rateLimiter');
@@ -21,9 +23,10 @@ app.use(helmet());
 app.use(compression());
 app.use(rateLimiter);
 
-// CORS configurado para o frontend
+// CORS configurado para o frontend com fallback explícito
+const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || ['https://kirax-frontend.vercel.app', 'http://localhost:3001'];
 app.use(cors({
-  origin: process.env.ALLOWED_ORIGINS?.split(',') || ['http://localhost:3001'],
+  origin: allowedOrigins,
   credentials: true
 }));
 
@@ -37,6 +40,8 @@ app.use('/api/crm', crmRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/whatsapp', whatsappRoutes);
 app.use('/api/payment', paymentRoutes);
+app.use('/api/finance', financeRoutes);
+app.use('/api/logistics', logisticsRoutes);
 
 // Rota de health check
 app.get('/api/health', (req, res) => {

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pipeline de Relacionamento | NEURAL_OS_CRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#cafd00",
+                        "on-primary-fixed": "#004346",
+                        "surface-container-low": "#131314",
+                        "on-primary": "#006165",
+                        "secondary-container": "#9900cf",
+                        "secondary-dim": "#bb00fc",
+                        "primary-container": "#00f4fe",
+                        "on-error": "#490006",
+                        "on-secondary": "#390050",
+                        "error": "#ff716c",
+                        "outline-variant": "#484849",
+                        "primary-fixed-dim": "#00e5ee",
+                        "on-primary-container": "#00575b",
+                        "surface-tint": "#a1faff",
+                        "tertiary-container": "#cafd00",
+                        "secondary-fixed-dim": "#eaaeff",
+                        "surface-container-highest": "#262627",
+                        "inverse-surface": "#fcf8f9",
+                        "background": "#0e0e0f",
+                        "on-secondary-container": "#fff5fc",
+                        "on-tertiary": "#516700",
+                        "error-dim": "#d7383b",
+                        "on-tertiary-container": "#4a5e00",
+                        "inverse-primary": "#006a6e",
+                        "surface-container-lowest": "#000000",
+                        "on-tertiary-fixed": "#3a4a00",
+                        "secondary": "#d674ff",
+                        "on-surface": "#ffffff",
+                        "on-secondary-fixed": "#580079",
+                        "on-tertiary-fixed-variant": "#526900",
+                        "surface-container-high": "#201f21",
+                        "on-surface-variant": "#adaaab",
+                        "inverse-on-surface": "#565556",
+                        "on-secondary-fixed-variant": "#8400b3",
+                        "secondary-fixed": "#f1c1ff",
+                        "tertiary-dim": "#beee00",
+                        "primary": "#a1faff",
+                        "error-container": "#9f0519",
+                        "on-error-container": "#ffa8a3",
+                        "surface-dim": "#0e0e0f",
+                        "on-background": "#ffffff",
+                        "surface-variant": "#262627",
+                        "tertiary-fixed-dim": "#beee00",
+                        "surface-bright": "#2c2c2d",
+                        "surface-container": "#1a191b",
+                        "primary-fixed": "#00f4fe",
+                        "outline": "#767576",
+                        "on-primary-fixed-variant": "#006266",
+                        "surface": "#0e0e0f",
+                        "tertiary": "#f3ffca",
+                        "primary-dim": "#00e5ee"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(26, 25, 27, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(161, 250, 255, 0.1);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e0f; }
+        ::-webkit-scrollbar-thumb { background: #262627; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src='../config.js'></script></head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar Execution -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#0e0e0f]/80 backdrop-blur-xl border-b border-[#a1faff]/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm overflow-hidden border border-primary/20">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="Cybernetic user profile avatar with neon accents and futuristic accessories on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9hHQNxde8tfX8KqT6dNjE7_cCr4IXqvuLPR3cOf2qQC5FVJmNlse3gcP26OZY-nVcUv-qM8ga3ZEb-H1TG74KE4FQD5c3e9-72Xfq3wDI0bsF8Fpq3AxfCu0VgH9i-Jt_c11qUtNJVk2EZdwgYEUqNiwiqksP_6yALYlKFrO7xD9N6YgqFlNbtyFthJKLHEWxYaoiNv4OwwMRB4jty7K1qN_en5qf9T7qikIkoXZayKamMPzar79tWrGu-iS4VPdZd1WGfFfl78mg"/>
+</div>
+<h1 class="text-2xl font-black tracking-tighter text-[#a1faff] drop-shadow-[0_0_8px_rgba(161,250,255,0.4)] font-headline">NEURAL_OS_CRM</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#a1faff] font-bold font-headline uppercase tracking-widest text-sm transition-transform active:scale-90" href="#">Dashboard</a>
+<a class="text-slate-500 font-headline uppercase tracking-widest text-sm hover:text-[#a1faff] transition-colors duration-300" href="#">Analytics</a>
+<a class="text-slate-500 font-headline uppercase tracking-widest text-sm hover:text-[#a1faff] transition-colors duration-300" href="#">Network</a>
+</nav>
+<button class="material-symbols-outlined text-[#a1faff] hover:rotate-90 transition-transform duration-500">settings_input_component</button>
+</div>
+</header>
+<!-- NavigationDrawer Execution (SideNav for Web) -->
+<aside class="hidden md:flex fixed left-0 top-0 w-64 h-full z-40 flex-col pt-24 bg-[#131314] border-r border-[#a1faff]/5 shadow-[20px_0_40px_rgba(161,250,255,0.05)]">
+<div class="px-6 mb-8">
+<span class="font-['Space_Grotesk'] font-bold text-[#d674ff] tracking-tighter text-xs uppercase">CORE_SYSTEM</span>
+</div>
+<nav class="flex flex-col gap-1 px-2">
+<!-- Active Node -->
+<a class="group flex items-center gap-4 py-3 px-4 bg-gradient-to-r from-[#a1faff]/10 to-transparent border-l-2 border-[#a1faff] text-[#a1faff] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">query_stats</span>
+<span class="font-medium text-xs tracking-tight">Neural Dashboard</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">database</span>
+<span class="font-medium text-xs tracking-tight">Token Ledger</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">memory</span>
+<span class="font-medium text-xs tracking-tight">Model Forge</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">hub</span>
+<span class="font-medium text-xs tracking-tight">API Nodes</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">history_edu</span>
+<span class="font-medium text-xs tracking-tight">Audit Logs</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content: Kinetic Obsidian Canvas -->
+<main class="md:ml-64 pt-24 pb-24 px-6 min-h-screen">
+<!-- Header Section -->
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-tertiary animate-pulse rounded-full"></span>
+<span class="text-on-surface-variant text-[10px] uppercase tracking-[0.2em] font-bold">Monitor de Ciclo de Vida</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-black font-headline text-on-surface tracking-tighter">Pipeline de Relacionamento</h2>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-low p-4 border-l-2 border-secondary">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mb-1">Lifetime Value (Avg)</p>
+<p class="text-xl font-headline font-bold text-secondary">R$ 14.820,00</p>
+</div>
+<div class="bg-surface-container-low p-4 border-l-2 border-tertiary">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mb-1">Recorrência Total</p>
+<p class="text-xl font-headline font-bold text-tertiary">92.4%</p>
+</div>
+</div>
+</header>
+<!-- Pipeline Kanban: Bento Inspired Asymmetry -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+<!-- Column: Healthy Clients -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-tertiary">Clientes Saudáveis</span>
+<span class="bg-tertiary/10 text-tertiary text-[10px] px-2 py-0.5 rounded-sm">12</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">more_horiz</span>
+</div>
+<!-- Card 1 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-tertiary group hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">verified</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Health Score</p>
+<p class="text-lg font-headline font-bold text-tertiary tracking-tighter">98%</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">CyberCore Systems</h4>
+<p class="text-xs text-on-surface-variant mb-4">Tier 1 • Enterprise</p>
+<!-- Pulse Monitor Component -->
+<div class="h-10 w-full bg-surface-container-lowest flex items-end gap-1 p-1">
+<div class="h-1/2 w-full bg-tertiary/20"></div>
+<div class="h-2/3 w-full bg-tertiary/30"></div>
+<div class="h-3/4 w-full bg-tertiary/40"></div>
+<div class="h-full w-full bg-tertiary"></div>
+<div class="h-4/5 w-full bg-tertiary/60"></div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-tertiary group hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">token</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Health Score</p>
+<p class="text-lg font-headline font-bold text-tertiary tracking-tighter">91%</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Nova Horizon Ltd</h4>
+<p class="text-xs text-on-surface-variant mb-4">Tier 2 • Automation</p>
+<div class="h-10 w-full bg-surface-container-lowest flex items-end gap-1 p-1">
+<div class="h-1/3 w-full bg-tertiary/20"></div>
+<div class="h-1/2 w-full bg-tertiary/30"></div>
+<div class="h-full w-full bg-tertiary"></div>
+<div class="h-3/4 w-full bg-tertiary/40"></div>
+<div class="h-2/3 w-full bg-tertiary/50"></div>
+</div>
+</article>
+</section>
+<!-- Column: At Risk (Churn Alert) -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-error">Alerta de Churn</span>
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-sm">4</span>
+</div>
+</div>
+<!-- Card 1 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-error group hover:bg-error-container/20 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-error-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-lg" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Health Score</p>
+<p class="text-lg font-headline font-bold text-error tracking-tighter">24%</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Bio-Logic Labs</h4>
+<p class="text-xs text-on-surface-variant mb-4">Tier 1 • Biotech</p>
+<div class="bg-error/10 border border-error/20 p-2 mb-4">
+<p class="text-[9px] text-error uppercase font-bold">Trigger: Inatividade +15 dias</p>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest flex items-end gap-1 p-1">
+<div class="h-full w-full bg-error"></div>
+<div class="h-2/3 w-full bg-error/50"></div>
+<div class="h-1/3 w-full bg-error/30"></div>
+<div class="h-[10%] w-full bg-error/10"></div>
+<div class="h-[5%] w-full bg-error/5"></div>
+</div>
+</article>
+</section>
+<!-- Column: Renewals Pending -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-primary">Renovações Pendentes</span>
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-sm">7</span>
+</div>
+</div>
+<!-- Card 1 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-primary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">update</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Expira em</p>
+<p class="text-lg font-headline font-bold text-primary tracking-tighter">12 Dias</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Aether Dynamics</h4>
+<p class="text-xs text-on-surface-variant mb-4">Contrato: Annual (Tier 2)</p>
+<div class="flex items-center justify-between text-[10px] uppercase font-bold">
+<span class="text-on-surface-variant italic">Saúde: 82%</span>
+<span class="text-primary underline">Ver Contrato</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-primary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">history</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Expira em</p>
+<p class="text-lg font-headline font-bold text-primary tracking-tighter">28 Dias</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Spectral AI</h4>
+<p class="text-xs text-on-surface-variant mb-4">Contrato: Monthly (Tier 3)</p>
+<div class="flex items-center justify-between text-[10px] uppercase font-bold">
+<span class="text-on-surface-variant italic">Saúde: 65%</span>
+<span class="text-primary underline">Ver Contrato</span>
+</div>
+</article>
+</section>
+<!-- Column: Upsell Opportunities -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-secondary">Upsell Opportunities</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 rounded-sm">5</span>
+</div>
+</div>
+<!-- Card 1 -->
+<article class="relative p-0.5 rounded-sm bg-gradient-to-br from-secondary to-primary-container overflow-hidden group">
+<div class="glass-card p-4 h-full w-full">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Potencial</p>
+<p class="text-lg font-headline font-bold text-secondary tracking-tighter">+R$ 4.5k</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Quantum Flux</h4>
+<p class="text-xs text-on-surface-variant mb-4">92% Uso da Cota Atual</p>
+<div class="bg-surface-container-highest p-3 rounded-sm mb-4">
+<p class="text-[10px] text-secondary font-bold uppercase mb-1">Sugestão: Plano Enterprise</p>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[90%]"></div>
+</div>
+</div>
+<button class="w-full py-2 bg-gradient-to-r from-secondary to-secondary-dim text-white text-[10px] font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all">Iniciar Pitch</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-secondary group hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg">add_chart</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Potencial</p>
+<p class="text-lg font-headline font-bold text-secondary tracking-tighter">+R$ 2.1k</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Deep Web Inc</h4>
+<p class="text-xs text-on-surface-variant mb-2">Novo Módulo de Auditoria</p>
+</article>
+</section>
+</div>
+</main>
+<!-- BottomNavBar Execution (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-[#131314]/80 backdrop-blur-md border-t border-white/5">
+<a class="flex flex-col items-center justify-center text-[#a1faff] drop-shadow-[0_0_5px_rgba(161,250,255,0.8)]" href="#">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Usage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 hover:text-[#d674ff] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">receipt_long</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Billing</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 hover:text-[#d674ff] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Models</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 hover:text-[#d674ff] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Support</span>
+</a>
+</nav>
+<!-- FAB (Suppressed based on context: Details/Pipeline Focused screen) -->
+<div class="fixed bottom-8 right-8 hidden md:block">
+<button class="w-14 h-14 bg-gradient-to-br from-primary to-on-primary-container text-background rounded-sm shadow-[0_0_30px_rgba(161,250,255,0.3)] flex items-center justify-center group active:scale-95 transition-all">
+<span class="material-symbols-outlined font-bold text-2xl group-hover:rotate-180 transition-transform duration-500">add</span>
+</button>
+</div>
+</body></html>
+
+

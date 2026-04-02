@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Integração WhatsApp - NEURAL_OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#beee00",
+              "on-surface-variant": "#adaaab",
+              "on-primary-fixed": "#004346",
+              "surface-container": "#1a191b",
+              "tertiary-container": "#cafd00",
+              "surface-container-high": "#201f21",
+              "on-primary-container": "#00575b",
+              "background": "#0e0e0f",
+              "primary": "#a1faff",
+              "on-secondary-fixed": "#580079",
+              "on-secondary-container": "#fff5fc",
+              "primary-fixed-dim": "#00e5ee",
+              "secondary-fixed": "#f1c1ff",
+              "error-container": "#9f0519",
+              "surface-tint": "#a1faff",
+              "surface": "#0e0e0f",
+              "surface-dim": "#0e0e0f",
+              "inverse-primary": "#006a6e",
+              "tertiary-fixed": "#cafd00",
+              "on-background": "#ffffff",
+              "surface-container-highest": "#262627",
+              "primary-fixed": "#00f4fe",
+              "primary-container": "#00f4fe",
+              "on-tertiary-fixed": "#3a4a00",
+              "on-secondary-fixed-variant": "#8400b3",
+              "on-primary-fixed-variant": "#006266",
+              "inverse-surface": "#fcf8f9",
+              "tertiary": "#f3ffca",
+              "surface-variant": "#262627",
+              "on-secondary": "#390050",
+              "surface-container-lowest": "#000000",
+              "on-tertiary-fixed-variant": "#526900",
+              "secondary-dim": "#bb00fc",
+              "secondary-fixed-dim": "#eaaeff",
+              "tertiary-dim": "#beee00",
+              "secondary": "#d674ff",
+              "on-surface": "#ffffff",
+              "surface-container-low": "#131314",
+              "outline-variant": "#484849",
+              "on-primary": "#006165",
+              "primary-dim": "#00e5ee",
+              "on-error-container": "#ffa8a3",
+              "inverse-on-surface": "#565556",
+              "surface-bright": "#2c2c2d",
+              "error": "#ff716c",
+              "on-error": "#490006",
+              "secondary-container": "#9900cf",
+              "on-tertiary": "#516700",
+              "on-tertiary-container": "#4a5e00",
+              "outline": "#767576",
+              "error-dim": "#d7383b"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 25, 27, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            background-color: #0e0e0f;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src='../config.js'></script></head>
+<body class="min-h-screen pb-24">
+<!-- TopAppBar -->
+<nav class="bg-[#0e0e0f]/80 backdrop-blur-xl border-b border-cyan-500/10 shadow-[0_4px_20px_rgba(0,0,0,0.5)] docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400">memory</span>
+<h1 class="font-['Space_Grotesk'] tracking-tighter uppercase text-2xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(161,250,255,0.4)]">NEURAL_OS_v4.2</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-cyan-500/20 flex items-center justify-center overflow-hidden">
+<img alt="System Operator" class="w-full h-full object-cover" data-alt="Technical operator avatar in dark tech-noir aesthetic with subtle neon highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZjG7adUlyhOVs9EHPxBXowtbGXy2DIuhghLgvjbvye-lwyEvvjVJTEn7cZNFhajccL3H8uDP2cRtYVeXBddxCZvORmnapWW74Y7TMm9bCrJsZpwHX7LXp-pJukyMPUQcSBbVeDG-nMpOcR6Jdvi2Rkia4Rv8uxO56kjYNNDjj6-Q8kGbfQbY-FT-GNcdTLPjGCEIuhWZPTSTA5fhTtqfNea5D-4_JAcrctlKcsSkOKy1J_zC7JUe10a4qsHF5-I3IcUJZjqQlK_tv"/>
+</div>
+</nav>
+<main class="px-4 py-6 max-w-md mx-auto space-y-6">
+<!-- Page Title & Header -->
+<header class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-primary uppercase font-headline">System Module</span>
+</div>
+<h2 class="text-3xl font-headline font-bold text-on-background tracking-tight">Integração WhatsApp</h2>
+<p class="text-on-surface-variant text-xs font-body">Gerencie conexões de nó e sincronização de Knowledge Base em tempo real.</p>
+</header>
+<!-- Status Card: Connection (Active State Example) -->
+<section class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-sm blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative bg-surface-container border border-outline-variant/20 p-5 rounded-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Status do Terminal</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+<span class="text-lg font-headline font-bold text-on-background">CONECTADO</span>
+</div>
+</div>
+<div class="bg-surface-container-highest p-2 rounded-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">lan</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-3 rounded-sm border-l-2 border-primary">
+<div class="w-12 h-12 flex-shrink-0 bg-surface-container-highest flex items-center justify-center rounded-sm overflow-hidden">
+<img alt="Connection QR" class="w-10 h-10 opacity-80" data-alt="Abstract white and grey QR code representing a technical encrypted connection string" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE3_H8TYq2B5tZoEHwBWkafeB6103VtuOlZFl8Bv0K4Ldkb3GJs10SZNdaLK1EecGUWetNIw-GFLo1EjUGK-RfUosLB4xwPIstR6FRUYQOeniL22jklHajd4scEZph_vVBkXfj-9BwRvDABEKJ5SF4uQhzlLSL8_L6326G_z5h_pofYo3NsslOC8p4cyl9mTwH3co56ovy4RGkx0EaA13Yc2-K8rEhuiVicVjIWQ9KrRWINR5vOX0aTR5O3IDg5icrJyrBrcjMjoN1"/>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Sessão Ativa</span>
+<span class="text-sm font-mono text-primary truncate">+55 (11) 98765-4321</span>
+<span class="text-[9px] text-tertiary-fixed-dim/60 font-mono mt-0.5">Uptime: 42h 15m 04s</span>
+</div>
+</div>
+<button class="w-full py-3 bg-gradient-to-r from-primary to-on-primary-container text-on-primary font-headline font-bold text-xs uppercase tracking-widest rounded-sm hover:brightness-110 active:scale-[0.98] transition-all">
+                    Gerenciar Números
+                </button>
+</div>
+</section>
+<!-- Bot Toggles -->
+<section class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low border border-outline-variant/10 p-4 flex flex-col gap-3 rounded-sm">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-xl">smart_toy</span>
+<div class="w-8 h-4 bg-primary rounded-full relative">
+<div class="absolute right-0.5 top-0.5 w-3 h-3 bg-on-primary rounded-full"></div>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">AI Responder</p>
+<p class="text-xs font-bold text-on-surface">ATIVADO</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/10 p-4 flex flex-col gap-3 rounded-sm">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-secondary text-xl">history_toggle_off</span>
+<div class="w-8 h-4 bg-surface-container-highest border border-outline-variant/30 rounded-full relative">
+<div class="absolute left-0.5 top-0.5 w-3 h-3 bg-on-surface-variant rounded-full"></div>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Delay Humano</p>
+<p class="text-xs font-bold text-on-surface-variant">INATIVO</p>
+</div>
+</div>
+</section>
+<!-- Knowledge Base Sync Rules (Bento-style list) -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant font-headline">Knowledge Base Sync</h3>
+<span class="text-[10px] text-primary font-mono">3 Regras Ativas</span>
+</div>
+<div class="space-y-2">
+<!-- Rule Item 1 -->
+<div class="bg-surface-container flex items-center justify-between p-4 rounded-sm border-l-2 border-secondary shadow-lg">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">database</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Core Data</span>
+<span class="text-sm font-medium text-on-surface">FAQ Geral de Produtos</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">settings</span>
+</div>
+<!-- Rule Item 2 -->
+<div class="bg-surface-container flex items-center justify-between p-4 rounded-sm border-l-2 border-tertiary">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">description</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-tighter">Live Source</span>
+<span class="text-sm font-medium text-on-surface">Tabela de Preços v4.2</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">settings</span>
+</div>
+<!-- Rule Item 3 -->
+<div class="bg-surface-container flex items-center justify-between p-4 rounded-sm border-l-2 border-primary">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Behavior Sim</span>
+<span class="text-sm font-medium text-on-surface">Persona: Vendas High-Tech</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">settings</span>
+</div>
+</div>
+<button class="w-full py-4 border border-dashed border-outline-variant/40 flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                Nova Regra de Resposta
+            </button>
+</section>
+<!-- Technical Metadata Footer -->
+<footer class="pt-8 pb-4 opacity-40">
+<div class="flex flex-col items-center gap-2 border-t border-outline-variant/10 pt-6">
+<div class="flex gap-4">
+<div class="text-center">
+<p class="text-[9px] font-mono text-primary">ENCRYPT</p>
+<p class="text-[10px] font-bold">AES-256</p>
+</div>
+<div class="w-px h-6 bg-outline-variant/20"></div>
+<div class="text-center">
+<p class="text-[9px] font-mono text-secondary">LATENCY</p>
+<p class="text-[10px] font-bold">14ms</p>
+</div>
+<div class="w-px h-6 bg-outline-variant/20"></div>
+<div class="text-center">
+<p class="text-[9px] font-mono text-tertiary">KERNEL</p>
+<p class="text-[10px] font-bold">LTS_6.1</p>
+</div>
+</div>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-2 pt-1 bg-[#0e0e0f]/90 backdrop-blur-md border-t border-cyan-900/30 shadow-[0_-4px_20px_rgba(0,245,255,0.05)] z-50 rounded-t-sm h-16">
+<div class="flex flex-col items-center justify-center text-slate-600 py-2 hover:text-cyan-300 transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Monitor</span>
+</div>
+<div class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-500/10 py-2 rounded-sm active:scale-90 duration-150">
+<span class="material-symbols-outlined fill-icon">auto_stories</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Curation</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-600 py-2 hover:text-cyan-300 transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined">lan</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Sources</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-600 py-2 hover:text-cyan-300 transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined">model_training</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Sim</span>
+</div>
+</nav>
+</body></html>
+
+

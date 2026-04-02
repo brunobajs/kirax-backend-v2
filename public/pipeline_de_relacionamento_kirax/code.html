@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pipeline de Relacionamento | Kirax CRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#cafd00",
+                        "on-primary-fixed": "#004346",
+                        "surface-container-low": "#131314",
+                        "on-primary": "#006165",
+                        "secondary-container": "#9900cf",
+                        "secondary-dim": "#bb00fc",
+                        "primary-container": "#00f4fe",
+                        "on-error": "#490006",
+                        "on-secondary": "#390050",
+                        "error": "#ff716c",
+                        "outline-variant": "#484849",
+                        "primary-fixed-dim": "#00e5ee",
+                        "on-primary-container": "#00575b",
+                        "surface-tint": "#a1faff",
+                        "tertiary-container": "#cafd00",
+                        "secondary-fixed-dim": "#eaaeff",
+                        "surface-container-highest": "#262627",
+                        "inverse-surface": "#fcf8f9",
+                        "background": "#0e0e0f",
+                        "on-secondary-container": "#fff5fc",
+                        "on-tertiary": "#516700",
+                        "error-dim": "#d7383b",
+                        "on-tertiary-container": "#4a5e00",
+                        "inverse-primary": "#006a6e",
+                        "surface-container-lowest": "#000000",
+                        "on-tertiary-fixed": "#3a4a00",
+                        "secondary": "#d674ff",
+                        "on-surface": "#ffffff",
+                        "on-secondary-fixed": "#580079",
+                        "on-tertiary-fixed-variant": "#526900",
+                        "surface-container-high": "#201f21",
+                        "on-surface-variant": "#adaaab",
+                        "inverse-on-surface": "#565556",
+                        "on-secondary-fixed-variant": "#8400b3",
+                        "secondary-fixed": "#f1c1ff",
+                        "tertiary-dim": "#beee00",
+                        "primary": "#a1faff",
+                        "error-container": "#9f0519",
+                        "on-error-container": "#ffa8a3",
+                        "surface-dim": "#0e0e0f",
+                        "on-background": "#ffffff",
+                        "surface-variant": "#262627",
+                        "tertiary-fixed-dim": "#beee00",
+                        "surface-bright": "#2c2c2d",
+                        "surface-container": "#1a191b",
+                        "primary-fixed": "#00f4fe",
+                        "outline": "#767576",
+                        "on-primary-fixed-variant": "#006266",
+                        "surface": "#0e0e0f",
+                        "tertiary": "#f3ffca",
+                        "primary-dim": "#00e5ee"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(26, 25, 27, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(161, 250, 255, 0.1);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e0f; }
+        ::-webkit-scrollbar-thumb { background: #262627; border-radius: 10px; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<script src='../config.js'></script></head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar Execution -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-6 py-4 bg-[#0e0e0f]/80 backdrop-blur-xl border-b border-[#a1faff]/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm overflow-hidden border border-primary/20">
+<img alt="Avatar do Usuário" class="w-full h-full object-cover" data-alt="Cybernetic user profile avatar with neon accents and futuristic accessories on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9hHQNxde8tfX8KqT6dNjE7_cCr4IXqvuLPR3cOf2qQC5FVJmNlse3gcP26OZY-nVcUv-qM8ga3ZEb-H1TG74KE4FQD5c3e9-72Xfq3wDI0bsF8Fpq3AxfCu0VgH9i-Jt_c11qUtNJVk2EZdwgYEUqNiwiqksP_6yALYlKFrO7xD9N6YgqFlNbtyFthJKLHEWxYaoiNv4OwwMRB4jty7K1qN_en5qf9T7qikIkoXZayKamMPzar79tWrGu-iS4VPdZd1WGfFfl78mg"/>
+</div>
+<h1 class="text-2xl font-black tracking-tighter text-[#a1faff] drop-shadow-[0_0_8px_rgba(161,250,255,0.4)] font-headline">KIRAX</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#a1faff] font-bold font-headline uppercase tracking-widest text-sm transition-transform active:scale-90" href="#">Dashboard</a>
+<a class="text-slate-500 font-headline uppercase tracking-widest text-sm hover:text-[#a1faff] transition-colors duration-300" href="#">Análises</a>
+<a class="text-slate-500 font-headline uppercase tracking-widest text-sm hover:text-[#a1faff] transition-colors duration-300" href="#">Rede</a>
+</nav>
+<button class="material-symbols-outlined text-[#a1faff] hover:rotate-90 transition-transform duration-500">settings_input_component</button>
+</div>
+</header>
+<!-- NavigationDrawer Execution (SideNav for Web) -->
+<aside class="hidden md:flex fixed left-0 top-0 w-64 h-full z-40 flex-col pt-24 bg-[#131314] border-r border-[#a1faff]/5 shadow-[20px_0_40px_rgba(161,250,255,0.05)]">
+<div class="px-6 mb-8">
+<span class="font-['Space_Grotesk'] font-bold text-[#d674ff] tracking-tighter text-xs uppercase">SISTEMA_CENTRAL</span>
+</div>
+<nav class="flex flex-col gap-1 px-2">
+<!-- Active Node -->
+<a class="group flex items-center gap-4 py-3 px-4 bg-gradient-to-r from-[#a1faff]/10 to-transparent border-l-2 border-[#a1faff] text-[#a1faff] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">query_stats</span>
+<span class="font-medium text-xs tracking-tight">Dashboard Neural</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">database</span>
+<span class="font-medium text-xs tracking-tight">Livro de Tokens</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">memory</span>
+<span class="font-medium text-xs tracking-tight">Forja de Modelos</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">hub</span>
+<span class="font-medium text-xs tracking-tight">Nós de API</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-slate-400 opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">history_edu</span>
+<span class="font-medium text-xs tracking-tight">Logs de Auditoria</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content: Kinetic Obsidian Canvas -->
+<main class="md:ml-64 pt-24 pb-24 px-4 md:px-6 min-h-screen">
+<!-- Header Section -->
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-tertiary animate-pulse rounded-full"></span>
+<span class="text-on-surface-variant text-[10px] uppercase tracking-[0.2em] font-bold">Monitor de Ciclo de Vida</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-black font-headline text-on-surface tracking-tighter">Pipeline de Relacionamento</h2>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<div class="bg-surface-container-low p-4 border-l-2 border-secondary flex-1 min-w-[160px]">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mb-1">Lifetime Value (Média)</p>
+<p class="text-xl font-headline font-bold text-secondary">R$ 14.820,00</p>
+</div>
+<div class="bg-surface-container-low p-4 border-l-2 border-tertiary flex-1 min-w-[160px]">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold mb-1">Recorrência Total</p>
+<p class="text-xl font-headline font-bold text-tertiary">92.4%</p>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Monitor de Logística e Cargas (NOVO) -->
+<section class="mb-10 bg-surface-container-high/50 p-6 rounded-sm border border-primary/20 neon-glow-primary">
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">local_shipping</span>
+            <h3 class="text-xl font-headline font-bold uppercase tracking-tight">Monitor de Logística e Cargas</h3>
+        </div>
+        <button onclick="fetchCargas()" class="text-[10px] uppercase font-bold text-primary hover:underline">Atualizar Dados</button>
+    </div>
+    
+    <div id="lista-cargas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Exemplo de card de carga -->
+        <div class="bg-surface-container p-4 border border-outline-variant/10 rounded-sm">
+            <div class="flex justify-between items-start mb-3">
+                <span class="text-xs font-bold text-on-surface uppercase">Aguardando Dados...</span>
+                <span class="text-[10px] font-mono text-outline">CARGA-000</span>
+            </div>
+            <div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden mb-2">
+                <div class="bg-primary/20 h-full w-[0%]"></div>
+            </div>
+            <p class="text-[10px] text-on-surface-variant font-mono">Status: Sistema Pronto</p>
+        </div>
+    </div>
+</section>
+
+<!-- Pipeline Kanban: Bento Inspired Asymmetry -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+<!-- Column: Healthy Clients -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-tertiary">Clientes Saudáveis</span>
+<span class="bg-tertiary/10 text-tertiary text-[10px] px-2 py-0.5 rounded-sm">12</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">more_horiz</span>
+</div>
+<!-- Card 1 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-tertiary group hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">verified</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Health Score</p>
+<p class="text-lg font-headline font-bold text-tertiary tracking-tighter">98%</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">CyberCore Systems</h4>
+<p class="text-xs text-on-surface-variant mb-4">Tier 1 • Enterprise</p>
+<!-- Pulse Monitor Component -->
+<div class="h-10 w-full bg-surface-container-lowest flex items-end gap-1 p-1">
+<div class="h-1/2 w-full bg-tertiary/20"></div>
+<div class="h-2/3 w-full bg-tertiary/30"></div>
+<div class="h-3/4 w-full bg-tertiary/40"></div>
+<div class="h-full w-full bg-tertiary"></div>
+<div class="h-4/5 w-full bg-tertiary/60"></div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-tertiary group hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">token</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Health Score</p>
+<p class="text-lg font-headline font-bold text-tertiary tracking-tighter">91%</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Nova Horizon Ltd</h4>
+<p class="text-xs text-on-surface-variant mb-4">Tier 2 • Automação</p>
+<div class="h-10 w-full bg-surface-container-lowest flex items-end gap-1 p-1">
+<div class="h-1/3 w-full bg-tertiary/20"></div>
+<div class="h-1/2 w-full bg-tertiary/30"></div>
+<div class="h-full w-full bg-tertiary"></div>
+<div class="h-3/4 w-full bg-tertiary/40"></div>
+<div class="h-2/3 w-full bg-tertiary/50"></div>
+</div>
+</article>
+</section>
+<!-- Column: At Risk (Churn Alert) -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-error">Alerta de Churn</span>
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded-sm">4</span>
+</div>
+</div>
+<!-- Card 1 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-error group hover:bg-error-container/20 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-error-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-lg" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Health Score</p>
+<p class="text-lg font-headline font-bold text-error tracking-tighter">24%</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Bio-Logic Labs</h4>
+<p class="text-xs text-on-surface-variant mb-4">Tier 1 • Biotecnologia</p>
+<div class="bg-error/10 border border-error/20 p-2 mb-4">
+<p class="text-[9px] text-error uppercase font-bold">Gatilho: Inatividade +15 dias</p>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest flex items-end gap-1 p-1">
+<div class="h-full w-full bg-error"></div>
+<div class="h-2/3 w-full bg-error/50"></div>
+<div class="h-1/3 w-full bg-error/30"></div>
+<div class="h-[10%] w-full bg-error/10"></div>
+<div class="h-[5%] w-full bg-error/5"></div>
+</div>
+</article>
+</section>
+<!-- Column: Renewals Pending -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-primary">Renovações Pendentes</span>
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-sm">7</span>
+</div>
+</div>
+<!-- Card 1 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-primary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">update</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Expira em</p>
+<p class="text-lg font-headline font-bold text-primary tracking-tighter">12 Dias</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Aether Dynamics</h4>
+<p class="text-xs text-on-surface-variant mb-4">Contrato: Anual (Tier 2)</p>
+<div class="flex items-center justify-between text-[10px] uppercase font-bold">
+<span class="text-on-surface-variant italic">Saúde: 82%</span>
+<span class="text-primary underline">Ver Contrato</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-primary group hover:bg-surface-container-highest transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">history</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Expira em</p>
+<p class="text-lg font-headline font-bold text-primary tracking-tighter">28 Dias</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Spectral AI</h4>
+<p class="text-xs text-on-surface-variant mb-4">Contrato: Mensal (Tier 3)</p>
+<div class="flex items-center justify-between text-[10px] uppercase font-bold">
+<span class="text-on-surface-variant italic">Saúde: 65%</span>
+<span class="text-primary underline">Ver Contrato</span>
+</div>
+</article>
+</section>
+<!-- Column: Upsell Opportunities -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold uppercase tracking-widest text-secondary">Oportunidades Upsell</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 rounded-sm">5</span>
+</div>
+</div>
+<!-- Card 1 -->
+<article class="relative p-0.5 rounded-sm bg-gradient-to-br from-secondary to-primary-container overflow-hidden group">
+<div class="glass-card p-4 h-full w-full">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Potencial</p>
+<p class="text-lg font-headline font-bold text-secondary tracking-tighter">+R$ 4.5k</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Quantum Flux</h4>
+<p class="text-xs text-on-surface-variant mb-4">92% Uso da Cota Atual</p>
+<div class="bg-surface-container-highest p-3 rounded-sm mb-4">
+<p class="text-[10px] text-secondary font-bold uppercase mb-1">Sugestão: Plano Enterprise</p>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[90%]"></div>
+</div>
+</div>
+<button class="w-full py-2 bg-gradient-to-r from-secondary to-secondary-dim text-white text-[10px] font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all">Iniciar Pitch</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="glass-card p-4 rounded-sm border-l-2 border-secondary group hover:bg-surface-container transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-8 h-8 rounded-sm bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg">add_chart</span>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Potencial</p>
+<p class="text-lg font-headline font-bold text-secondary tracking-tighter">+R$ 2.1k</p>
+</div>
+</div>
+<h4 class="text-sm font-bold text-on-surface mb-1">Deep Web Inc</h4>
+<p class="text-xs text-on-surface-variant mb-2">Novo Módulo de Auditoria</p>
+</article>
+</section>
+</div>
+</main>
+<!-- BottomNavBar Execution (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-[#131314]/80 backdrop-blur-md border-t border-white/5">
+<a class="flex flex-col items-center justify-center text-[#a1faff] drop-shadow-[0_0_5px_rgba(161,250,255,0.8)]" href="#">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Uso</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 hover:text-[#d674ff] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">receipt_long</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Faturas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 hover:text-[#d674ff] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Modelos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 hover:text-[#d674ff] transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Suporte</span>
+</a>
+</nav>
+<!-- FAB -->
+<div class="fixed bottom-20 md:bottom-8 right-6 md:right-8 z-40">
+<button class="w-14 h-14 bg-gradient-to-br from-primary to-on-primary-container text-background rounded-sm shadow-[0_0_30px_rgba(161,250,255,0.3)] flex items-center justify-center group active:scale-95 transition-all">
+<span class="material-symbols-outlined font-bold text-2xl group-hover:rotate-180 transition-transform duration-500">add</span>
+</button>
+</div>
+
+<!-- Modal Novo Cliente -->
+<div id="modal-cliente" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden">
+    <div class="bg-surface-container-high p-6 border border-secondary/20 rounded-sm max-w-md w-full">
+        <h4 class="font-headline font-bold text-secondary mb-4 uppercase tracking-widest">Novo Cliente</h4>
+        <div class="space-y-4">
+            <input id="new-client-empresa" type="text" placeholder="Nome da Empresa" class="w-full bg-surface-container border border-outline-variant text-xs p-3">
+            <input id="new-client-email" type="email" placeholder="E-mail" class="w-full bg-surface-container border border-outline-variant text-xs p-3">
+            <input id="new-client-telefone" type="text" placeholder="Telefone" class="w-full bg-surface-container border border-outline-variant text-xs p-3">
+        </div>
+        <div class="flex gap-3 mt-6">
+            <button onclick="document.getElementById('modal-cliente').classList.add('hidden')" class="flex-1 py-3 border border-outline-variant text-[10px] font-bold uppercase tracking-widest">Cancelar</button>
+            <button id="save-client" class="flex-1 py-3 bg-secondary text-black text-[10px] font-bold uppercase tracking-widest">Salvar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cliente Creation Logic
+    const fabButton = document.querySelector('button.w-14.h-14');
+    if (fabButton) fabButton.onclick = () => document.getElementById('modal-cliente').classList.remove('hidden');
+
+    document.getElementById('save-client').onclick = async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const empresaId = urlParams.get('empresa_id');
+        const empresa = document.getElementById('new-client-empresa').value;
+        const email = document.getElementById('new-client-email').value;
+        const telefone = document.getElementById('new-client-telefone').value;
+
+        if (!empresa || !window.kiraxSupabase) return;
+
+        try {
+            await window.kiraxSupabase
+                .from('leads')
+                .insert([{ 
+                    empresa: empresa, 
+                    email: email, 
+                    telefone: telefone,
+                    empresa_id: empresaId 
+                }]);
+
+            document.getElementById('modal-cliente').classList.add('hidden');
+            fetchClientes(); // Refresh
+        } catch (err) {
+            console.error("Erro ao salvar cliente:", err);
+        }
+    };
+
+    async function fetchClientes() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const empresaId = urlParams.get('empresa_id');
+        if (!empresaId || !window.kiraxSupabase) return;
+
+        try {
+            const { data: clientes } = await window.kiraxSupabase
+                .from('leads')
+                .select('*')
+                .eq('empresa_id', empresaId);
+
+            renderClientes(clientes);
+        } catch (err) {
+            console.error("Erro ao buscar clientes:", err);
+        }
+    }
+
+    function renderClientes(clientes) {
+        const healthyCol = document.querySelector('section.space-y-4:nth-of-type(1)');
+        if (!healthyCol || clientes.length === 0) return;
+
+        // Limpar apenas se houver clientes reais
+        const listContainer = healthyCol;
+        // Preservar o cabeçalho
+        const header = listContainer.firstElementChild;
+        listContainer.innerHTML = '';
+        listContainer.appendChild(header);
+
+        clientes.forEach(c => {
+            const card = document.createElement('article');
+            card.className = "glass-card p-4 rounded-sm border-l-2 border-tertiary group hover:bg-surface-container transition-all cursor-pointer mb-4";
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary text-lg">verified</span>
+                    </div>
+                </div>
+                <h4 class="text-sm font-bold text-on-surface mb-1">${c.empresa}</h4>
+                <p class="text-[10px] text-on-surface-variant mb-2">${c.nome || 'Sem Contato'}</p>
+                <p class="text-[10px] text-primary truncate">${c.email || ''}</p>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', fetchClientes);
+
+    async function fetchCargas() {
+        console.log("KIRAX LOGISTICS: Buscando status de cargas...");
+        const urlParams = new URLSearchParams(window.location.search);
+        const empresaId = urlParams.get('empresa_id');
+
+        if (!empresaId || !window.kiraxSupabase) {
+            console.warn("Sem empresa_id ou Supabase não carregado.");
+            return;
+        }
+
+        try {
+            const { data, error } = await window.kiraxSupabase
+                .from('cargas')
+                .select('*')
+                .eq('empresa_id', empresaId);
+
+            if (error) throw error;
+
+            const container = document.getElementById('lista-cargas');
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full p-8 text-center border border-dashed border-outline-variant/30 text-on-surface-variant text-sm">
+                        Nenhuma carga ativa encontrada. Cadastre produtos e pedidos para monitorar.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = data.map(c => {
+                const percent = (c.paletes_atuais / c.paletes_maximos) * 100;
+                const isFull = percent >= 100;
+                const color = isFull ? 'text-tertiary shadow-[0_0_10px_#beee00]' : 'text-primary';
+                const bgColor = isFull ? 'bg-tertiary' : 'bg-primary';
+
+                // Alerta se estiver cheio
+                if (isFull && c.status === 'aberta') {
+                    triggerAlert(c.cidade);
+                }
+
+                return `
+                    <div class="bg-surface-container p-5 border border-outline-variant/10 rounded-sm relative overflow-hidden group">
+                        ${isFull ? '<div class="absolute top-0 right-0 p-2 bg-tertiary text-black text-[8px] font-black uppercase tracking-widest z-10">CARGA FECHADA</div>' : ''}
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-sm font-bold text-on-surface uppercase tracking-tight">${c.cidade}</h4>
+                                <p class="text-[9px] font-mono text-on-surface-variant">Max: ${c.paletes_maximos} Paletes</p>
+                            </div>
+                            <span class="material-symbols-outlined text-xl ${color}">local_shipping</span>
+                        </div>
+                        <div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden mb-3">
+                            <div class="${bgColor} h-full transition-all duration-1000" style="width: ${Math.min(percent, 100)}%"></div>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <span class="text-lg font-headline font-bold ${color}">${c.paletes_atuais} Paletes</span>
+                            <span class="text-[9px] font-mono text-outline uppercase">${c.status}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+        } catch (err) {
+            console.error("Erro ao carregar cargas:", err.message);
+        }
+    }
+
+    function triggerAlert(cidade) {
+        // Alerta Visual de IA
+        const alertDiv = document.createElement('div');
+        alertDiv.className = "fixed top-20 right-6 z-[60] bg-tertiary text-black p-4 rounded-sm shadow-2xl animate-bounce border-2 border-black font-bold uppercase text-xs flex items-center gap-3";
+        alertDiv.innerHTML = `
+            <span class="material-symbols-outlined">notifications_active</span>
+            <div>AVISO IA: CARGA PARA ${cidade} CONCLUÍDA!</div>
+        `;
+        document.body.appendChild(alertDiv);
+        
+        // Remover após 10 segundos
+        setTimeout(() => alertDiv.remove(), 10000);
+    }
+
+    window.addEventListener('DOMContentLoaded', fetchCargas);
+</script>
+</body></html>

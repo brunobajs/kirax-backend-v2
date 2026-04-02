@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#8400b3",
+              "tertiary-fixed-dim": "#beee00",
+              "primary-dim": "#00e5ee",
+              "error-dim": "#d7383b",
+              "on-primary": "#006165",
+              "outline-variant": "#484849",
+              "secondary-fixed-dim": "#eaaeff",
+              "on-error-container": "#ffa8a3",
+              "secondary-container": "#9900cf",
+              "on-primary-fixed-variant": "#006266",
+              "primary-fixed": "#00f4fe",
+              "on-secondary-fixed": "#580079",
+              "on-tertiary-container": "#4a5e00",
+              "surface": "#0e0e0f",
+              "on-primary-container": "#00575b",
+              "inverse-surface": "#fcf8f9",
+              "surface-bright": "#2c2c2d",
+              "primary": "#a1faff",
+              "surface-dim": "#0e0e0f",
+              "on-background": "#ffffff",
+              "tertiary-dim": "#beee00",
+              "on-secondary": "#390050",
+              "surface-container-low": "#131314",
+              "surface-container-high": "#201f21",
+              "error-container": "#9f0519",
+              "on-secondary-container": "#fff5fc",
+              "tertiary-container": "#cafd00",
+              "surface-container": "#1a191b",
+              "tertiary-fixed": "#cafd00",
+              "surface-container-lowest": "#000000",
+              "on-tertiary": "#516700",
+              "secondary-fixed": "#f1c1ff",
+              "on-tertiary-fixed-variant": "#526900",
+              "secondary-dim": "#bb00fc",
+              "secondary": "#d674ff",
+              "on-tertiary-fixed": "#3a4a00",
+              "primary-container": "#00f4fe",
+              "tertiary": "#f3ffca",
+              "surface-container-highest": "#262627",
+              "inverse-primary": "#006a6e",
+              "surface-variant": "#262627",
+              "on-error": "#490006",
+              "inverse-on-surface": "#565556",
+              "surface-tint": "#a1faff",
+              "error": "#ff716c",
+              "background": "#0e0e0f",
+              "primary-fixed-dim": "#00e5ee",
+              "on-surface": "#ffffff",
+              "on-primary-fixed": "#004346",
+              "outline": "#767576",
+              "on-surface-variant": "#adaaab"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glow-sm { text-shadow: 0 0 10px rgba(161, 250, 255, 0.5); }
+        .glass-panel { background: rgba(26, 25, 27, 0.6); backdrop-filter: blur(12px); }
+        .neon-bar-primary { background: linear-gradient(0deg, #00575b 0%, #a1faff 100%); box-shadow: 0 0 15px rgba(161, 250, 255, 0.3); }
+        .neon-bar-secondary { background: linear-gradient(0deg, #390050 0%, #d674ff 100%); box-shadow: 0 0 15px rgba(214, 116, 255, 0.3); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e0f; }
+        ::-webkit-scrollbar-thumb { background: #262627; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src='../config.js'></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#0e0e0f] border-b border-[#a1faff]/10 backdrop-blur-xl shadow-[0_0_15px_rgba(161,250,255,0.05)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#a1faff]">insights</span>
+<span class="text-xl font-black text-[#a1faff] tracking-widest uppercase font-['Space_Grotesk']">KINETIC_OS</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<span class="text-slate-500 font-medium cursor-pointer hover:text-[#a1faff] transition-colors font-['Space_Grotesk'] tracking-tighter">PIPELINE</span>
+<span class="text-[#a1faff] glow-sm font-bold cursor-pointer hover:text-[#a1faff] transition-colors font-['Space_Grotesk'] tracking-tighter">FINANCE</span>
+<span class="text-slate-500 font-medium cursor-pointer hover:text-[#a1faff] transition-colors font-['Space_Grotesk'] tracking-tighter">RELATIONS</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="high-tech stylized avatar silhouette with neon cyan glow and digital interface elements overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBuFFXnZdKdg6yCXiHs1nw96kuv78C2ssqVU0NIGSqaVsvdRZNni1e_XvAGd0WJuWHMchr5idmpOiiFWDF19fxv0Z8O4MsJKfWB5UqmM6mInF8Pl0m1_-EIi0Jcr0JsRsSOvlTh1YF5skdodFvg1JsxB4MzsSvCOIdbnMZpG4qvfKxdNFVGofHye-uV-PpumzOKsrO_kMUTJ6VuBvczhvLxk_e43t3Nml-pFUmbgVlkxl3N_2IoCAuzSUMHLD0pAMujg9fCkJyNGdG"/>
+</div>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-full hidden lg:flex flex-col h-full w-72 border-r border-[#a1faff]/5 bg-[#131314]/80 backdrop-blur-2xl z-40 pt-20">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest border border-primary/20 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm tracking-wide text-on-surface">Lead Architect</h3>
+<p class="text-xs text-on-surface-variant">System Admin</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<div class="flex items-center gap-3 p-3 text-slate-400 hover:bg-white/5 transition-all cursor-pointer rounded-sm font-medium tracking-wide text-sm">
+<span class="material-symbols-outlined">account_tree</span> Pipeline
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-400 hover:bg-white/5 transition-all cursor-pointer rounded-sm font-medium tracking-wide text-sm">
+<span class="material-symbols-outlined">hub</span> Relations
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-400 hover:bg-white/5 transition-all cursor-pointer rounded-sm font-medium tracking-wide text-sm">
+<span class="material-symbols-outlined">storefront</span> Retail
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-400 hover:bg-white/5 transition-all cursor-pointer rounded-sm font-medium tracking-wide text-sm">
+<span class="material-symbols-outlined">calendar_today</span> Calendar
+            </div>
+<div class="flex items-center gap-3 p-3 bg-[#a1faff]/10 text-[#a1faff] border-l-2 border-[#a1faff] transition-all cursor-pointer rounded-sm font-medium tracking-wide text-sm">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">payments</span> Finance
+            </div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 pt-24 pb-24 px-6 min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="font-headline text-4xl font-black tracking-tighter text-on-surface">MÓDULO FINANCEIRO</h1>
+<p class="text-on-surface-variant font-medium mt-1 uppercase text-xs tracking-widest">Inteligência de Fluxo de Caixa Obsidian v2.4</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="px-3 py-1 bg-tertiary/10 border border-tertiary/20 rounded-sm">
+<span class="text-tertiary-fixed-dim font-bold text-xs">STATUS: EM CRESCIMENTO (+12.4%)</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Financial Summary Cards -->
+<div class="md:col-span-4 space-y-4">
+<!-- Receitas -->
+<div class="bg-surface-container-low p-6 rounded-sm border-l-2 border-primary relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">trending_up</span>
+</div>
+<h4 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Receita Mensal</h4>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-primary">R$ 142.850</span>
+<span class="text-xs text-tertiary font-bold tracking-tighter">+8.2%</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container-highest"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container-highest"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container-highest"></div>
+</div>
+<span class="text-[10px] text-on-surface-variant uppercase">Alimentado por 42 novas vendas</span>
+</div>
+</div>
+<!-- Despesas -->
+<div class="bg-surface-container-low p-6 rounded-sm border-l-2 border-secondary relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">account_balance_wallet</span>
+</div>
+<h4 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Custos &amp; Despesas</h4>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-secondary">R$ 58.320</span>
+<span class="text-xs text-error font-bold tracking-tighter">+2.1%</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<div class="flex justify-between text-[10px] text-on-surface-variant uppercase">
+<span>Budget Utilization</span>
+<span>41%</span>
+</div>
+<div class="h-1 bg-surface-container-highest w-full rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[41%] shadow-[0_0_8px_rgba(214,116,255,0.4)]"></div>
+</div>
+</div>
+</div>
+<!-- Fixed Costs List -->
+<div class="bg-surface-container p-6 rounded-sm">
+<h4 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-4">Custos Fixos Atuais</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">home_work</span>
+</div>
+<span class="text-sm font-medium">Aluguel Sede</span>
+</div>
+<span class="text-sm font-bold font-mono">R$ 12.000</span>
+</div>
+<div class="flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">bolt</span>
+</div>
+<span class="text-sm font-medium">Energia Elétrica</span>
+</div>
+<span class="text-sm font-bold font-mono">R$ 2.450</span>
+</div>
+<div class="flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">water_drop</span>
+</div>
+<span class="text-sm font-medium">Água &amp; Saneamento</span>
+</div>
+<span class="text-sm font-bold font-mono">R$ 890</span>
+</div>
+<div class="flex justify-between items-center group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">gavel</span>
+</div>
+<span class="text-sm font-medium">Tributos Federais</span>
+</div>
+<span class="text-sm font-bold font-mono text-error">R$ 28.980</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Chart & Audio Interaction -->
+<div class="md:col-span-8 flex flex-col gap-4">
+<!-- Neon Chart Area -->
+<div class="bg-surface-container-low p-6 rounded-sm flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h4 class="text-on-surface font-headline font-bold text-lg">Performance Financeira</h4>
+<p class="text-on-surface-variant text-xs uppercase tracking-widest">Comparativo Receita vs Despesa (Últimos 6 meses)</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_5px_#a1faff]"></div>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold">Receita</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_5px_#d674ff]"></div>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold">Despesa</span>
+</div>
+</div>
+</div>
+<!-- Visual Bar Chart Mimic -->
+<div class="flex-1 flex items-end justify-between px-4 pb-4 gap-4 h-64 border-b border-outline-variant/20">
+<!-- Jan -->
+<div class="flex-1 flex gap-1 items-end h-full">
+<div class="neon-bar-primary w-full" style="height: 60%;"></div>
+<div class="neon-bar-secondary w-full" style="height: 45%;"></div>
+</div>
+<!-- Fev -->
+<div class="flex-1 flex gap-1 items-end h-full">
+<div class="neon-bar-primary w-full" style="height: 75%;"></div>
+<div class="neon-bar-secondary w-full" style="height: 40%;"></div>
+</div>
+<!-- Mar -->
+<div class="flex-1 flex gap-1 items-end h-full">
+<div class="neon-bar-primary w-full" style="height: 65%;"></div>
+<div class="neon-bar-secondary w-full" style="height: 50%;"></div>
+</div>
+<!-- Abr -->
+<div class="flex-1 flex gap-1 items-end h-full">
+<div class="neon-bar-primary w-full" style="height: 85%;"></div>
+<div class="neon-bar-secondary w-full" style="height: 35%;"></div>
+</div>
+<!-- Mai -->
+<div class="flex-1 flex gap-1 items-end h-full">
+<div class="neon-bar-primary w-full" style="height: 70%;"></div>
+<div class="neon-bar-secondary w-full" style="height: 42%;"></div>
+</div>
+<!-- Jun -->
+<div class="flex-1 flex gap-1 items-end h-full">
+<div class="neon-bar-primary w-full" style="height: 95%;"></div>
+<div class="neon-bar-secondary w-full" style="height: 38%;"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2 px-4 text-[10px] text-on-surface-variant font-bold">
+<span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span>
+</div>
+</div>
+<!-- Audio Expense Launcher (The Signature Component) -->
+<div class="bg-surface-container-highest p-8 rounded-sm relative overflow-hidden flex flex-col md:flex-row items-center gap-8 border border-primary/20">
+<div class="relative group cursor-pointer active:scale-95 transition-transform">
+<div class="absolute inset-0 bg-primary/20 blur-2xl group-hover:bg-primary/40 transition-colors animate-pulse"></div>
+<div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shadow-[0_0_30px_rgba(161,250,255,0.4)]">
+<span class="material-symbols-outlined text-4xl text-on-primary">mic</span>
+</div>
+</div>
+<div class="flex-1 space-y-4 text-center md:text-left">
+<div>
+<h3 class="font-headline font-bold text-xl text-primary">LANÇAR DESPESA VIA ÁUDIO</h3>
+<p class="text-on-surface-variant text-sm">Pressione o microfone e diga: "Lançar energia no valor de duzentos reais vencimento amanhã"</p>
+</div>
+<!-- Live Transcription Simulation -->
+<div class="bg-surface-container-lowest p-4 rounded-sm border border-outline-variant/30 min-h-[60px] flex items-center justify-center md:justify-start">
+<div class="flex items-center gap-3">
+<span class="flex gap-1 h-3 items-center">
+<span class="w-1 h-full bg-primary rounded-full animate-[bounce_1s_infinite]"></span>
+<span class="w-1 h-3 bg-primary rounded-full animate-[bounce_1s_infinite_0.1s]"></span>
+<span class="w-1 h-2 bg-primary rounded-full animate-[bounce_1s_infinite_0.2s]"></span>
+</span>
+<p class="text-sm font-mono text-primary italic opacity-80">Processando: "Lançar tributos federais, valor 28.980 reais..."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Transaction Log -->
+<div class="mt-8 bg-surface-container-low rounded-sm overflow-hidden border border-outline-variant/10">
+<div class="px-6 py-4 border-b border-outline-variant/20 flex justify-between items-center">
+<h4 class="font-headline font-bold text-sm tracking-widest uppercase">Últimas Movimentações</h4>
+<button class="text-xs text-primary font-bold hover:underline">VER TODAS</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] text-on-surface-variant uppercase tracking-widest bg-surface-container/50">
+<th class="px-6 py-3 font-bold">Data</th>
+<th class="px-6 py-3 font-bold">Descrição</th>
+<th class="px-6 py-3 font-bold">Categoria</th>
+<th class="px-6 py-3 font-bold">Método</th>
+<th class="px-6 py-3 font-bold text-right">Valor</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 text-xs font-mono">24/05/2024</td>
+<td class="px-6 py-4 text-sm font-medium">Venda #8824 - Software Lic.</td>
+<td class="px-6 py-4 text-[10px]"><span class="px-2 py-1 bg-primary/10 text-primary border border-primary/20 rounded-sm">VENDAS</span></td>
+<td class="px-6 py-4 text-xs text-on-surface-variant">STRIPE CLOUD</td>
+<td class="px-6 py-4 text-sm font-bold text-primary text-right">+ R$ 12.450,00</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 text-xs font-mono">23/05/2024</td>
+<td class="px-6 py-4 text-sm font-medium">Amazon Web Services (AWS)</td>
+<td class="px-6 py-4 text-[10px]"><span class="px-2 py-1 bg-secondary/10 text-secondary border border-secondary/20 rounded-sm">INFRA</span></td>
+<td class="px-6 py-4 text-xs text-on-surface-variant">AUTO-DEBIT</td>
+<td class="px-6 py-4 text-sm font-bold text-error text-right">- R$ 4.820,00</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 text-xs font-mono">22/05/2024</td>
+<td class="px-6 py-4 text-sm font-medium">Venda #8823 - Enterprise Setup</td>
+<td class="px-6 py-4 text-[10px]"><span class="px-2 py-1 bg-primary/10 text-primary border border-primary/20 rounded-sm">VENDAS</span></td>
+<td class="px-6 py-4 text-xs text-on-surface-variant">WIRE TRANSF</td>
+<td class="px-6 py-4 text-sm font-bold text-primary text-right">+ R$ 45.000,00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 lg:hidden bg-[#131314]/90 backdrop-blur-lg border-t border-white/5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-tighter">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-tighter">CRM</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a1faff] scale-110">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-tighter">Money</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-tighter">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-tighter">User</span>
+</div>
+</nav>
+
+<script>
+    async function fetchFinanceData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const empresaId = urlParams.get('empresa_id');
+        if (!empresaId || !window.kiraxSupabase) return;
+
+        try {
+            const { data: transacoes, error } = await window.kiraxSupabase
+                .from('transacoes')
+                .select('*')
+                .eq('empresa_id', empresaId)
+                .order('data_transacao', { ascending: false });
+
+            if (error) throw error;
+            updateFinancialUI(transacoes);
+        } catch (err) {
+            console.error("Erro no Financeiro:", err);
+        }
+    }
+
+    function updateFinancialUI(transacoes) {
+        const receitaEl = document.querySelector('.text-primary.text-3xl');
+        const despesaEl = document.querySelector('.text-secondary.text-3xl');
+        const listEl = document.querySelector('tbody');
+
+        let totalReceita = 0;
+        let totalDespesa = 0;
+
+        listEl.innerHTML = '';
+        transacoes.forEach(t => {
+            const isReceita = t.tipo === 'receita';
+            if (isReceita) totalReceita += parseFloat(t.valor);
+            else totalDespesa += parseFloat(t.valor);
+
+            const row = document.createElement('tr');
+            row.className = "hover:bg-white/5 transition-colors";
+            row.innerHTML = `
+                <td class="px-6 py-4 text-xs font-mono">${new Date(t.data_transacao).toLocaleDateString()}</td>
+                <td class="px-6 py-4 text-sm font-medium">${t.descricao}</td>
+                <td class="px-6 py-4 text-[10px]"><span class="px-2 py-1 ${isReceita ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-secondary/10 text-secondary border border-secondary/20'} rounded-sm uppercase font-bold">${t.categoria}</span></td>
+                <td class="px-6 py-4 text-xs text-on-surface-variant uppercase">${t.metodo}</td>
+                <td class="px-6 py-4 text-sm font-bold ${isReceita ? 'text-primary' : 'text-error'} text-right">${isReceita ? '+' : '-'} R$ ${parseFloat(t.valor).toLocaleString('pt-BR')}</td>
+            `;
+            listEl.appendChild(row);
+        });
+
+        if (receitaEl) receitaEl.textContent = 'R$ ' + totalReceita.toLocaleString('pt-BR');
+        if (despesaEl) despesaEl.textContent = 'R$ ' + totalDespesa.toLocaleString('pt-BR');
+    }
+
+    window.addEventListener('DOMContentLoaded', fetchFinanceData);
+</script>
+</body></html>
+
+

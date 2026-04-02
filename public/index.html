@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        * { -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0e0e0f;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(26, 25, 27, 0.8) 0%, rgba(19, 19, 20, 0.8) 100%);
+            backdrop-filter: blur(12px);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(161, 250, 255, 0.1);
+        }
+        .neon-border-hover:hover {
+            box-shadow: 0 0 15px rgba(161, 250, 255, 0.2);
+            border-color: rgba(161, 250, 255, 0.4);
+        }
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-rows: auto auto;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .asymmetric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#390050",
+                        "inverse-surface": "#fcf8f9",
+                        "error-dim": "#d7383b",
+                        "on-surface": "#ffffff",
+                        "surface-container-low": "#131314",
+                        "outline": "#767576",
+                        "on-secondary-fixed-variant": "#8400b3",
+                        "secondary-container": "#9900cf",
+                        "surface-container-highest": "#262627",
+                        "primary-container": "#00f4fe",
+                        "tertiary": "#f3ffca",
+                        "surface-bright": "#2c2c2d",
+                        "tertiary-fixed": "#cafd00",
+                        "surface": "#0e0e0f",
+                        "on-tertiary-fixed": "#3a4a00",
+                        "on-primary": "#006165",
+                        "error": "#ff716c",
+                        "on-primary-fixed": "#004346",
+                        "on-secondary-container": "#fff5fc",
+                        "surface-variant": "#262627",
+                        "primary-fixed-dim": "#00e5ee",
+                        "surface-tint": "#a1faff",
+                        "on-error-container": "#ffa8a3",
+                        "on-surface-variant": "#adaaab",
+                        "surface-container-high": "#201f21",
+                        "surface-container-lowest": "#000000",
+                        "on-tertiary": "#516700",
+                        "on-tertiary-container": "#4a5e00",
+                        "surface-container": "#1a191b",
+                        "primary-fixed": "#00f4fe",
+                        "tertiary-fixed-dim": "#beee00",
+                        "inverse-primary": "#006a6e",
+                        "tertiary-dim": "#beee00",
+                        "secondary-fixed-dim": "#eaaeff",
+                        "on-background": "#ffffff",
+                        "secondary-dim": "#bb00fc",
+                        "background": "#0e0e0f",
+                        "surface-dim": "#0e0e0f",
+                        "secondary-fixed": "#f1c1ff",
+                        "on-tertiary-fixed-variant": "#526900",
+                        "outline-variant": "#484849",
+                        "on-primary-fixed-variant": "#006266",
+                        "on-primary-container": "#00575b",
+                        "primary-dim": "#00e5ee",
+                        "on-secondary-fixed": "#580079",
+                        "on-error": "#490006",
+                        "primary": "#a1faff",
+                        "tertiary-container": "#cafd00",
+                        "error-container": "#9f0519",
+                        "inverse-on-surface": "#565556",
+                        "secondary": "#d674ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary selection:text-on-primary min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 backdrop-blur-xl bg-[#0e0e0f] bg-opacity-80 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold tracking-tighter text-[#a1faff] drop-shadow-[0_0_8px_rgba(161,250,255,0.5)] font-headline">KIRAX</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#a1faff] transition-colors duration-300" href="#">HUB</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#adaaab] hover:text-[#a1faff] transition-colors duration-300" href="#">REDE</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm text-[#adaaab] hover:text-[#a1faff] transition-colors duration-300" href="#">SISTEMA</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-[#a1faff] active:scale-95 transition-transform" data-icon="settings">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with modern glasses and sharp features in dramatic dark studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgqLKyse9AG0IyibKpoT7B1FXf32eQJhB8261P1QHD5kDxlRP97qZgCSUbHw9DSFeongU9CeWC5nEe3qj0krHdKOWmyNwlOarhGD73jVTFVbUJSVm55cl7ZkMIZoAK_crbRaH2Tyu4rLoj3xmdX4AoLhAVnr6JrOSPv6CsaiZiXH3TDevx31sPBIhFopsTVbKglxp4kGL8GhWlgunw_vyncIGC3Hs1GpDq2EObMSvfFpZthQaDVlvWXEPMcdZlJtt4VlIKkoikuAAc"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-6 pt-12 pb-32 max-w-7xl">
+<!-- Hero Section -->
+<div class="mb-16 relative">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-[100px]"></div>
+<h1 class="font-headline font-bold text-6xl md:text-8xl tracking-tighter text-on-surface mb-4">
+                KIRAX <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">HUB</span>
+</h1>
+<p class="font-body text-on-surface-variant max-w-2xl text-lg leading-relaxed">
+                Central de comando integrada para alta performance corporativa. Gerencie verticais críticas com precisão cirúrgica e inteligência preditiva.
+            </p>
+</div>
+<!-- Vertical Selector Grid -->
+<div class="asymmetric-grid">
+<!-- NEURAL CRM Card (Sales + Relationship + Logistics) -->
+<a href="crm.html" class="lg:col-span-2 glass-card neon-glow-primary border border-primary/20 p-10 rounded-lg group cursor-pointer hover:border-primary/40 transition-all duration-500 flex flex-col justify-between min-h-[400px]">
+    <div class="flex justify-between items-start">
+        <div class="p-6 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+            <span class="material-symbols-outlined text-5xl text-primary" data-icon="psychology">psychology</span>
+        </div>
+        <div class="text-right">
+            <span class="font-headline text-primary/40 font-bold text-6xl">01</span>
+            <p class="text-tertiary text-[10px] uppercase font-bold tracking-[0.3em] mt-2">Neural Edition</p>
+        </div>
+    </div>
+    <div>
+        <h2 class="font-headline font-bold text-4xl mb-4 group-hover:text-primary transition-colors">NEURAL CRM</h2>
+        <p class="text-on-surface-variant text-base font-medium leading-relaxed max-w-xl">
+            Ecossistema unificado de Vendas, Relacionamento e Logística. 
+            Automação Kanban via WhatsApp, Monitor de Cargas e Suporte IA Integrado.
+        </p>
+    </div>
+    <div class="flex gap-4 mt-6">
+        <span class="px-3 py-1 bg-primary/5 border border-primary/20 rounded-sm text-[10px] text-primary uppercase font-bold">Pipeline</span>
+        <span class="px-3 py-1 bg-secondary/5 border border-secondary/20 rounded-sm text-[10px] text-secondary uppercase font-bold">Churn Alert</span>
+        <span class="px-3 py-1 bg-tertiary/5 border border-tertiary/20 rounded-sm text-[10px] text-tertiary uppercase font-bold">Logística</span>
+    </div>
+</a>
+<!-- VAREJO Card -->
+<a href="m_dulo_varejo_kirax/code.html" class="glass-card border border-outline-variant/20 p-8 rounded-lg group cursor-pointer hover:border-tertiary/40 transition-all duration-500 flex flex-col justify-between min-h-[320px]" style="touch-action: manipulation;">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-tertiary/10 rounded-lg group-hover:bg-tertiary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-tertiary" data-icon="storefront">storefront</span>
+</div>
+<span class="font-headline text-tertiary/40 font-bold text-4xl">03</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-3xl mb-2 group-hover:text-tertiary transition-colors uppercase">Varejo</h2>
+<p class="text-on-surface-variant text-sm font-medium leading-relaxed">
+    Otimização de PDV, controle de estoque inteligente e fluxos de caixa operacionais.
+</p>
+</div>
+</a>
+
+<!-- CAMPANHAS Card -->
+<a href="crm.html?tab=campanhas" class="glass-card border border-outline-variant/20 p-8 rounded-lg group cursor-pointer hover:border-secondary/40 transition-all duration-500 flex flex-col justify-between min-h-[320px]" style="touch-action: manipulation;">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-secondary/10 rounded-lg group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="campaign">campaign</span>
+</div>
+<span class="font-headline text-secondary/40 font-bold text-4xl">04</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-3xl mb-2 group-hover:text-secondary transition-colors uppercase">Campanhas IA</h2>
+<p class="text-on-surface-variant text-sm font-medium leading-relaxed">
+    Descoberta de leads qualificados e disparos em massa via IA nas redes.
+</p>
+</div>
+</a>
+
+<!-- DESPESAS Card -->
+<a href="crm.html?tab=despesas" class="glass-card border border-outline-variant/20 p-8 rounded-lg group cursor-pointer hover:border-tertiary-fixed/40 transition-all duration-500 flex flex-col justify-between min-h-[320px]" style="touch-action: manipulation;">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-tertiary-fixed/10 rounded-lg group-hover:bg-tertiary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed" data-icon="receipt_long">receipt_long</span>
+</div>
+<span class="font-headline text-tertiary-fixed/40 font-bold text-4xl">05</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-3xl mb-2 group-hover:text-tertiary-fixed transition-colors uppercase">Relatório Despesas</h2>
+<p class="text-on-surface-variant text-sm font-medium leading-relaxed">
+    Controle financeiro de campo com auditoria e processamento via voz/imagem.
+</p>
+</div>
+</a>
+
+<!-- WHATSAPP IA Card -->
+<a href="central_de_chats_desktop/code.html" class="glass-card border border-outline-variant/20 p-8 rounded-lg group cursor-pointer hover:border-primary/40 transition-all duration-500 flex flex-col justify-between min-h-[320px]" style="touch-action: manipulation;">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<span class="font-headline text-primary/40 font-bold text-4xl">06</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-3xl mb-2 group-hover:text-primary transition-colors uppercase">WhatsApp IA</h2>
+<p class="text-on-surface-variant text-sm font-medium leading-relaxed">
+    Coração neural de atendimento e automação de Kanban via intenção.
+</p>
+</div>
+</a>
+</div>
+
+
+<!-- Master Admin Link -->
+<div class="mt-20 flex flex-col items-center">
+    <div class="w-full h-px bg-gradient-to-r from-transparent via-outline-variant/30 to-transparent mb-12"></div>
+    <a href="master.html" class="flex items-center gap-3 px-6 py-3 bg-surface-container-high border border-outline-variant/20 rounded-sm hover:bg-surface-container-highest transition-all group">
+        <span class="material-symbols-outlined text-outline group-hover:text-primary">settings_applications</span>
+        <span class="text-[10px] font-headline font-bold text-outline group-hover:text-primary uppercase tracking-[0.2em]">Painel Master Admin</span>
+    </a>
+</div>
+</main>
+<!-- AI Help FAB -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 z-[70] w-16 h-16 bg-gradient-to-br from-primary to-primary-container rounded-sm shadow-[0_0_30px_rgba(161,250,255,0.4)] flex items-center justify-center group active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-primary text-3xl font-bold group-hover:scale-110 transition-transform" data-icon="psychology">psychology</span>
+<div class="absolute right-full mr-4 px-4 py-2 bg-surface-container-highest border border-primary/20 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap hidden md:block">
+<span class="font-label text-primary text-xs font-bold uppercase tracking-widest">AJUDA IA</span>
+</div>
+</button>
+<!-- NavigationDrawer (Sidebar para desktop) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full z-[60] flex-col w-20 hover:w-72 transition-all duration-500 bg-[#131314] overflow-hidden border-r border-outline-variant/10 group/sidebar shadow-[20px_0_40px_rgba(161,250,255,0.05)]">
+<div class="p-6 mb-8 flex items-center gap-4">
+<div class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-xl" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-headline font-black text-xl text-[#a1faff] opacity-0 group-hover/sidebar:opacity-100 transition-opacity whitespace-nowrap">Kirax Operator</span>
+</div>
+<nav class="flex flex-col gap-1 px-3">
+<div class="flex items-center gap-4 p-3 rounded-sm bg-gradient-to-r from-[#a1faff]/10 to-transparent border-l-2 border-[#a1faff] text-[#a1faff]">
+<span class="material-symbols-outlined shrink-0" data-icon="grid_view">grid_view</span>
+<span class="font-['Inter'] font-medium text-xs tracking-tight opacity-0 group-hover/sidebar:opacity-100 transition-opacity">Dashboard Hub</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-sm text-on-surface-variant opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined shrink-0" data-icon="payments">payments</span>
+<span class="font-['Inter'] font-medium text-xs tracking-tight opacity-0 group-hover/sidebar:opacity-100 transition-opacity">Vendas</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-sm text-on-surface-variant opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined shrink-0" data-icon="hub">hub</span>
+<span class="font-['Inter'] font-medium text-xs tracking-tight opacity-0 group-hover/sidebar:opacity-100 transition-opacity">Relacionamento</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-sm text-on-surface-variant opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined shrink-0" data-icon="storefront">storefront</span>
+<span class="font-['Inter'] font-medium text-xs tracking-tight opacity-0 group-hover/sidebar:opacity-100 transition-opacity">Varejo</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-sm text-on-surface-variant opacity-60 hover:bg-[#1a191b] hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined shrink-0" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Inter'] font-medium text-xs tracking-tight opacity-0 group-hover/sidebar:opacity-100 transition-opacity">Calendário</span>
+</div>
+</nav>
+<div class="mt-auto p-6 border-t border-outline-variant/10 flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="user_avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6O_U89lT_tj5rIPAz8sSzDdpQ1ycQhdH6RTQ1ixySRbUBC7kNwMfzPPd1dn5x2g34sZJS40_yRHvwDg_rkGy2kFOFxk5J5FNVf7kjwiUWPU1RSdq7oF_HhXS6CTzBnMHhWjuSBbnOJ_LkyjV-nDktgNjZE7ToipqvoKw8QuTHuBvgh9YeQGx7EalbHh8qFijegEMq_xvu-wC3veFlx8yJ81Yz5WvVX19B8dYzVLeJ_6R6nfylZwhaRIy1d5Sq3-fdzat7S7xvh1jw"/>
+</div>
+<div class="flex flex-col opacity-0 group-hover/sidebar:opacity-100 transition-opacity overflow-hidden">
+<span class="text-xs font-bold text-on-surface truncate">Operador Kirax</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">v2.4.0</span>
+</div>
+</div>
+</aside>
+<!-- BottomNavBar (Apenas Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 backdrop-blur-lg bg-[#131314]/90 border-t border-[#a1faff]/10">
+<div class="flex flex-col items-center justify-center text-[#a1faff] drop-shadow-[0_0_5px_rgba(161,250,255,0.8)] active:scale-110 duration-200">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold tracking-tighter mt-1">Vendas</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-[#d674ff] transition-all">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold tracking-tighter mt-1">Relac.</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-[#d674ff] transition-all">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold tracking-tighter mt-1">Varejo</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-[#d674ff] transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold tracking-tighter mt-1">Agenda</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-[#d674ff] transition-all">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold tracking-tighter mt-1">Admin</span>
+</div>
+</nav>
+<!-- Performance Background Decals -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-20 overflow-hidden">
+<div class="absolute top-1/4 -right-20 w-[600px] h-px bg-gradient-to-l from-primary to-transparent rotate-[-15deg]"></div>
+<div class="absolute top-2/3 -left-20 w-[600px] h-px bg-gradient-to-r from-secondary to-transparent rotate-[10deg]"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(161,250,255,0.02)_0%,_transparent_70%)]"></div>
+</div>
+<script>
+    async function loadUserModules() {
+        console.log("KIRAX HUB: Carregando módulos dinâmicos...");
+        const urlParams = new URLSearchParams(window.location.search);
+        const TEST_EMPRESA_ID = '00000000-0000-0000-0000-000000000000';
+        let empresaId = urlParams.get('empresa_id') || TEST_EMPRESA_ID;
+        
+        if (!empresaId && !TEST_EMPRESA_ID) {
+            console.log("Aviso: Nenhum empresa_id fornecido. Mostrando todos os módulos.");
+            return;
+        }
+
+        try {
+            const { data, error } = await window.kiraxSupabase
+                .from('empresas')
+                .select('modulos_config')
+                .eq('id', empresaId)
+                .single();
+
+            if (error) throw error;
+            const config = data.modulos_config || {};
+
+            // Problema 3: Mapeamento estendido de módulos
+            const cards = {
+                crm: document.querySelector('a[href="crm.html"]'),
+                varejo: document.querySelector('a[href*="m_dulo_varejo"]'),
+                campanhas: document.querySelector('a[href*="tab=campanhas"]'),
+                despesas: document.querySelector('a[href*="tab=despesas"]'),
+                whatsapp: document.querySelector('a[href*="central_de_chats"]')
+            };
+
+            const configRemap = {
+                crm: config.vendas || config.relacionamento,
+                varejo: config.varejo,
+                campanhas: config.campanhas,
+                despesas: config.despesas,
+                whatsapp: config.whatsapp_ia
+            };
+
+            Object.keys(cards).forEach(key => {
+                if (cards[key]) {
+                    // Problema 4: Garantir interatividade preservando empresa_id e ajustando pointer-events
+                    cards[key].classList.remove('pointer-events-none');
+                    const baseUrl = cards[key].getAttribute('href');
+                    const separator = baseUrl.includes('?') ? '&' : '?';
+                    if (!baseUrl.includes('empresa_id')) {
+                        cards[key].setAttribute('href', `${baseUrl}${separator}empresa_id=${empresaId}`);
+                    }
+                    
+                    if (configRemap[key] === false) {
+                        cards[key].style.display = 'none';
+                    } else {
+                        cards[key].style.display = 'flex';
+                    }
+                }
+            });
+
+        } catch (err) {
+            console.error("❌ Erro ao carregar módulos:", err.message);
+        }
+    }
+
+    // Executar após carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.kiraxSupabase) {
+            loadUserModules();
+        }
+    });
+
+    console.log("KIRAX HUB: Diagnóstico completo.");
+</script>
+</body></html>

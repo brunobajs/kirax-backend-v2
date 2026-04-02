@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MONITOR_NEURAL - NEURAL_OS_v4.2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline": "#767576",
+              "surface-container-lowest": "#000000",
+              "surface-container": "#1a191b",
+              "primary-container": "#00f4fe",
+              "primary-fixed": "#00f4fe",
+              "inverse-primary": "#006a6e",
+              "tertiary-fixed": "#cafd00",
+              "background": "#0e0e0f",
+              "secondary-fixed": "#f1c1ff",
+              "on-primary-fixed-variant": "#006266",
+              "on-secondary": "#390050",
+              "outline-variant": "#484849",
+              "on-primary-container": "#00575b",
+              "surface-container-highest": "#262627",
+              "secondary-fixed-dim": "#eaaeff",
+              "surface": "#0e0e0f",
+              "on-surface": "#ffffff",
+              "tertiary-dim": "#beee00",
+              "on-primary-fixed": "#004346",
+              "on-tertiary-fixed": "#3a4a00",
+              "error": "#ff716c",
+              "on-surface-variant": "#adaaab",
+              "on-secondary-fixed-variant": "#8400b3",
+              "surface-variant": "#262627",
+              "on-tertiary": "#516700",
+              "error-dim": "#d7383b",
+              "on-background": "#ffffff",
+              "tertiary-fixed-dim": "#beee00",
+              "on-error": "#490006",
+              "on-error-container": "#ffa8a3",
+              "primary-dim": "#00e5ee",
+              "secondary-dim": "#bb00fc",
+              "on-tertiary-container": "#4a5e00",
+              "secondary-container": "#9900cf",
+              "surface-tint": "#a1faff",
+              "primary-fixed-dim": "#00e5ee",
+              "tertiary": "#f3ffca",
+              "tertiary-container": "#cafd00",
+              "on-secondary-fixed": "#580079",
+              "secondary": "#d674ff",
+              "surface-dim": "#0e0e0f",
+              "surface-container-high": "#201f21",
+              "on-tertiary-fixed-variant": "#526900",
+              "error-container": "#9f0519",
+              "primary": "#a1faff",
+              "inverse-surface": "#fcf8f9",
+              "on-primary": "#006165",
+              "inverse-on-surface": "#565556",
+              "surface-container-low": "#131314",
+              "on-secondary-container": "#fff5fc",
+              "surface-bright": "#2c2c2d"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .scanner-line {
+            background: linear-gradient(to bottom, transparent, #a1faff, transparent);
+            height: 100px;
+            width: 100%;
+            position: absolute;
+            top: -100px;
+            left: 0;
+            animation: scan 4s linear infinite;
+            opacity: 0.1;
+        }
+        @keyframes scan {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+        .waveform {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            height: 40px;
+        }
+        .wave-bar {
+            width: 3px;
+            background: #a1faff;
+            border-radius: 1px;
+            animation: pulse-wave 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-wave {
+            0%, 100% { height: 10%; }
+            50% { height: 100%; }
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e0f; }
+        ::-webkit-scrollbar-thumb { background: #262627; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a1faff; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src='../config.js'></script></head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 selection:text-primary overflow-hidden">
+<header class="bg-[#0e0e0f]/80 backdrop-blur-xl border-b border-cyan-500/10 shadow-[0_4px_20px_rgba(0,0,0,0.5)] docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400 text-2xl" data-icon="memory">memory</span>
+<h1 class="font-['Space_Grotesk'] tracking-tighter uppercase text-2xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(161,250,255,0.4)]">NEURAL_OS_v4.2</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase text-sm text-cyan-400 shadow-[0_2px_0_0_rgba(161,250,255,1)]" href="#">Monitor</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase text-sm text-slate-500 hover:text-cyan-200 transition-colors" href="#">Histórico</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase text-sm text-slate-500 hover:text-cyan-200 transition-colors" href="#">Nodos</a>
+</nav>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">System Operator</p>
+<p class="text-[9px] text-slate-500">OP_ID: 992-X</p>
+</div>
+<div class="w-10 h-10 rounded-sm bg-surface-container-highest border border-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="System Operator" class="w-full h-full object-cover" data-alt="close-up portrait of a high-tech cyberpunk operator with subtle blue glowing implants on face and reflective visor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcfbh5rXUzVL8NF5Uz4mNallfBQAr8Bxsbga4JsCBJZL8Uq8M-Wd-MMeBA_Mg6gzrVNxJHOrFjZz4nFJYjiwIeZdGax9-cUGytjY-R-28n5EVwobdPHSU6g0M4NAnKKklwOHMtjCSzwFwka21cDdgduRgFATXHPCOMEhlReJFOrEV6OrGdAmk05TDPtldHGqsLxGkyMVItJX1WCu1X31NbaHHOJOpGiO8dn12PExJeTX3K_gDVR-hrzzeeipeR5_5TR8TV0hKJXfkL"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-72px)] overflow-hidden">
+<aside class="hidden lg:flex flex-col h-full bg-[#131314]/90 backdrop-blur-2xl border-r border-cyan-500/5 shadow-[10px_0_30px_rgba(0,0,0,0.8)] w-72 fixed left-0 top-0 z-40 pt-20">
+<div class="px-6 py-4 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-['Inter'] text-xs font-bold tracking-widest uppercase text-cyan-400">CORE_ADMIN</span>
+</div>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter leading-none">Level 7 Access • SYSTEM_STABLE</p>
+</div>
+<nav class="flex flex-col flex-1">
+<a class="flex items-center gap-4 bg-gradient-to-r from-cyan-500/20 to-transparent text-cyan-400 border-l-2 border-cyan-400 py-4 px-6 group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-xs font-bold tracking-widest uppercase">Neural Monitor</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 py-4 px-6 hover:bg-white/5 hover:text-cyan-200 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200" data-icon="database">database</span>
+<span class="font-['Inter'] text-xs font-bold tracking-widest uppercase">Knowledge Core</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 py-4 px-6 hover:bg-white/5 hover:text-cyan-200 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200" data-icon="rss_feed">rss_feed</span>
+<span class="font-['Inter'] text-xs font-bold tracking-widest uppercase">Live Sources</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 py-4 px-6 hover:bg-white/5 hover:text-cyan-200 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 duration-200" data-icon="psychology">psychology</span>
+<span class="font-['Inter'] text-xs font-bold tracking-widest uppercase">Behavior Sim</span>
+</a>
+</nav>
+<div class="mt-auto p-6 border-t border-outline-variant/10">
+<div class="bg-surface-container-low p-3 rounded-sm border border-primary/5">
+<p class="text-[9px] text-on-surface-variant uppercase mb-2">Processamento de Rede</p>
+<div class="h-1 bg-surface-container-highest w-full rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+<p class="text-[9px] text-primary mt-1 text-right">78% CAPACITY</p>
+</div>
+</div>
+</aside>
+<main class="flex-1 lg:ml-72 overflow-y-auto p-6 space-y-6">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-2">
+<div>
+<h2 class="font-headline text-3xl font-bold tracking-tighter uppercase text-on-surface">MONITOR_NEURAL</h2>
+<p class="text-sm text-on-surface-variant">Extração em tempo real e telemetria de entidades cognitivas.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-bold text-xs uppercase rounded-sm shadow-[0_0_15px_rgba(161,250,255,0.2)] hover:scale-[1.02] active:scale-95 transition-all">Iniciar Nova Captura</button>
+<button class="px-4 py-2 border border-outline-variant/30 text-secondary font-bold text-xs uppercase rounded-sm hover:bg-secondary/5 transition-all">Configurações</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 space-y-6">
+<div class="bg-surface-container border border-primary/10 rounded-sm p-4 relative overflow-hidden h-[300px]">
+<div class="scanner-line"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="stream">stream</span>
+<h3 class="font-headline text-sm font-bold tracking-widest uppercase">Neural Pulse Analysis</h3>
+</div>
+<span class="text-[10px] font-mono text-primary animate-pulse">LIVE_SYNC: ACTIVE</span>
+</div>
+<div class="flex items-end justify-between h-48 gap-1 px-4">
+<div class="waveform w-full">
+<div class="wave-bar" style="animation-delay: 0.1s; height: 40%"></div>
+<div class="wave-bar" style="animation-delay: 0.3s; height: 70%"></div>
+<div class="wave-bar" style="animation-delay: 0.2s; height: 30%"></div>
+<div class="wave-bar" style="animation-delay: 0.5s; height: 90%"></div>
+<div class="wave-bar" style="animation-delay: 0.4s; height: 50%"></div>
+<div class="wave-bar" style="animation-delay: 0.6s; height: 80%"></div>
+<div class="wave-bar" style="animation-delay: 0.8s; height: 20%"></div>
+<div class="wave-bar" style="animation-delay: 0.7s; height: 60%"></div>
+<div class="wave-bar" style="animation-delay: 0.9s; height: 45%"></div>
+<div class="wave-bar" style="animation-delay: 1.1s; height: 75%"></div>
+<div class="wave-bar" style="animation-delay: 1.0s; height: 35%"></div>
+<div class="wave-bar" style="animation-delay: 0.2s; height: 85%"></div>
+<div class="wave-bar" style="animation-delay: 0.4s; height: 55%"></div>
+<div class="wave-bar" style="animation-delay: 0.6s; height: 95%"></div>
+<div class="wave-bar" style="animation-delay: 0.8s; height: 15%"></div>
+<div class="wave-bar" style="animation-delay: 0.5s; height: 65%"></div>
+<div class="wave-bar" style="animation-delay: 0.3s; height: 40%"></div>
+<div class="wave-bar" style="animation-delay: 0.7s; height: 70%"></div>
+<div class="wave-bar" style="animation-delay: 0.9s; height: 30%"></div>
+<div class="wave-bar" style="animation-delay: 1.2s; height: 90%"></div>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-2 rounded-sm border-l-2 border-primary">
+<p class="text-[9px] text-on-surface-variant uppercase">Taxa de Bits</p>
+<p class="font-headline text-lg font-bold text-primary">12.4 GB/s</p>
+</div>
+<div class="bg-surface-container-low p-2 rounded-sm border-l-2 border-secondary">
+<p class="text-[9px] text-on-surface-variant uppercase">Entidades/s</p>
+<p class="font-headline text-lg font-bold text-secondary">842</p>
+</div>
+<div class="bg-surface-container-low p-2 rounded-sm border-l-2 border-tertiary">
+<p class="text-[9px] text-on-surface-variant uppercase">Confiança</p>
+<p class="font-headline text-lg font-bold text-tertiary">99.2%</p>
+</div>
+<div class="bg-surface-container-low p-2 rounded-sm border-l-2 border-error">
+<p class="text-[9px] text-on-surface-variant uppercase">Latência</p>
+<p class="font-headline text-lg font-bold text-error">12ms</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant/10 rounded-sm">
+<div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="search_insights">search_insights</span>
+<h3 class="font-headline text-sm font-bold tracking-widest uppercase">Detecção de Entidades Identificadas</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Clientes</span>
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Monetário</span>
+<span class="bg-tertiary/10 text-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">SKU</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] uppercase text-on-surface-variant font-bold border-b border-outline-variant/5">
+<th class="px-4 py-3">Timestamp</th>
+<th class="px-4 py-3">Tipo</th>
+<th class="px-4 py-3">Valor Detectado</th>
+<th class="px-4 py-3">Fonte</th>
+<th class="px-4 py-3">Score</th>
+</tr>
+</thead>
+<tbody class="text-xs font-mono">
+<tr class="bg-surface-container-low hover:bg-surface-container-highest transition-colors group">
+<td class="px-4 py-3 text-on-surface-variant">14:02:44:102</td>
+<td class="px-4 py-3"><span class="text-secondary">CLIENTE</span></td>
+<td class="px-4 py-3 text-on-surface">ARASAKA CORP.</td>
+<td class="px-4 py-3 text-on-surface-variant">sec-filing-02.pdf</td>
+<td class="px-4 py-3 text-tertiary font-bold">0.998</td>
+</tr>
+<tr class="bg-surface-container hover:bg-surface-container-highest transition-colors group">
+<td class="px-4 py-3 text-on-surface-variant">14:02:44:098</td>
+<td class="px-4 py-3"><span class="text-primary">VALOR</span></td>
+<td class="px-4 py-3 text-on-surface">R$ 4.290.000,00</td>
+<td class="px-4 py-3 text-on-surface-variant">https://portal.fin...</td>
+<td class="px-4 py-3 text-tertiary font-bold">0.985</td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container-highest transition-colors group">
+<td class="px-4 py-3 text-on-surface-variant">14:02:43:850</td>
+<td class="px-4 py-3"><span class="text-tertiary">SKU</span></td>
+<td class="px-4 py-3 text-on-surface">NH-902-X-NEO</td>
+<td class="px-4 py-3 text-on-surface-variant">internal-inv-list</td>
+<td class="px-4 py-3 text-tertiary font-bold">0.992</td>
+</tr>
+<tr class="bg-surface-container hover:bg-surface-container-highest transition-colors group">
+<td class="px-4 py-3 text-on-surface-variant">14:02:43:721</td>
+<td class="px-4 py-3"><span class="text-secondary">CLIENTE</span></td>
+<td class="px-4 py-3 text-on-surface">KANG TAO TECH</td>
+<td class="px-4 py-3 text-on-surface-variant">contract_v4.docx</td>
+<td class="px-4 py-3 text-tertiary font-bold">0.976</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 space-y-6">
+<div class="bg-surface-container border border-outline-variant/10 rounded-sm overflow-hidden flex flex-col h-[450px]">
+<div class="p-4 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-high">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="terminal">terminal</span>
+<h3 class="font-headline text-xs font-bold tracking-widest uppercase">Console de Telemetria</h3>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+</div>
+<div class="flex-1 p-4 font-mono text-[10px] space-y-2 overflow-y-auto bg-surface-container-lowest">
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[SYS]</span> Inicializando protocolo NEURAL_SCAN_4.2...</p>
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[NET]</span> Conexão estabelecida com 192.168.10.42</p>
+<p class="text-tertiary leading-relaxed"><span class="text-primary">[INF]</span> Carregando modelos de NLP: BERT-V3, GPT-NT...</p>
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[LOG]</span> Escaneando 'sec-filing-02.pdf' (4.2 MB)</p>
+<p class="text-secondary leading-relaxed"><span class="text-primary">[DET]</span> Entidade encontrada: "Arasaka Corp." (Confidence: 0.99)</p>
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[LOG]</span> Analisando padrões de fluxo de caixa em URL...</p>
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[LOG]</span> Hash verificado: 8f2b3c4d5e6f7a8b9c0d</p>
+<p class="text-error leading-relaxed"><span class="text-primary">[WRN]</span> Pequena flutuação na latência do nodo BRAZIL-01</p>
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[LOG]</span> Extraindo 15 campos de metadados em 0.04s</p>
+<p class="text-secondary leading-relaxed"><span class="text-primary">[DET]</span> Entidade encontrada: "R$ 4.290.000,00" (Type: CURRENCY)</p>
+<p class="text-on-surface-variant leading-relaxed"><span class="text-primary">[SYS]</span> Memória otimizada. Buffer limpo.</p>
+<p class="text-on-surface-variant leading-relaxed animate-pulse">_</p>
+</div>
+<div class="p-3 bg-surface-container-high border-t border-outline-variant/10">
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-sm text-[10px] font-mono text-primary placeholder:text-outline focus:ring-1 focus:ring-primary" placeholder="Digite comandos do sistema..." type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-outline">ENTER para enviar</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant/10 rounded-sm p-4">
+<h3 class="font-headline text-xs font-bold tracking-widest uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="hub">hub</span>
+                            Métricas de Desempenho
+                        </h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] uppercase font-bold mb-1">
+<span class="text-on-surface-variant">Precisão IA</span>
+<span class="text-primary">98.5%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full">
+<div class="h-full bg-primary shadow-[0_0_8px_rgba(161,250,255,0.4)]" style="width: 98.5%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] uppercase font-bold mb-1">
+<span class="text-on-surface-variant">Uso de Memória</span>
+<span class="text-secondary">42.1 GB</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full">
+<div class="h-full bg-secondary shadow-[0_0_8px_rgba(214,116,255,0.4)]" style="width: 65%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] uppercase font-bold mb-1">
+<span class="text-on-surface-variant">Integridade dos Dados</span>
+<span class="text-tertiary">SÓLIDA</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full">
+<div class="h-full bg-tertiary shadow-[0_0_8px_rgba(243,255,202,0.4)]" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pb-20"></div>
+</main>
+</div>
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-2 pt-1 bg-[#0e0e0f]/90 backdrop-blur-md border-t border-cyan-900/30 shadow-[0_-4px_20px_rgba(0,245,255,0.05)] z-50 rounded-t-sm">
+<a class="flex flex-col items-center justify-center text-cyan-400 bg-cyan-500/10 py-2 rounded-sm px-4" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Monitor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 py-2 hover:text-cyan-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Curation</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 py-2 hover:text-cyan-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="lan">lan</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Sources</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-600 py-2 hover:text-cyan-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+<span class="font-['Inter'] text-[10px] uppercase font-bold">Sim</span>
+</a>
+</nav>
+<div class="fixed bottom-6 right-6 z-50">
+<button class="w-14 h-14 bg-gradient-to-br from-primary to-primary-container rounded-sm flex items-center justify-center text-on-primary shadow-[0_0_20px_rgba(161,250,255,0.4)] hover:scale-105 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="smart_toy" data-weight="fill">smart_toy</span>
+</button>
+</div>
+</body></html>
+
+

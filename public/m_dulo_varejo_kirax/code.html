@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KIRAX | Gestão de Cardápio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#a1faff",
+              "tertiary-container": "#cafd00",
+              "error-container": "#9f0519",
+              "inverse-on-surface": "#565556",
+              "secondary": "#d674ff",
+              "on-primary-container": "#00575b",
+              "on-primary-fixed-variant": "#006266",
+              "primary-dim": "#00e5ee",
+              "on-secondary-fixed": "#580079",
+              "on-error": "#490006",
+              "secondary-dim": "#bb00fc",
+              "background": "#0e0e0f",
+              "surface-dim": "#0e0e0f",
+              "secondary-fixed": "#f1c1ff",
+              "on-tertiary-fixed-variant": "#526900",
+              "outline-variant": "#484849",
+              "on-tertiary-container": "#4a5e00",
+              "surface-container": "#1a191b",
+              "primary-fixed": "#00f4fe",
+              "tertiary-fixed-dim": "#beee00",
+              "tertiary-dim": "#beee00",
+              "inverse-primary": "#006a6e",
+              "secondary-fixed-dim": "#eaaeff",
+              "on-background": "#ffffff",
+              "surface-tint": "#a1faff",
+              "on-error-container": "#ffa8a3",
+              "on-surface-variant": "#adaaab",
+              "surface-container-lowest": "#000000",
+              "surface-container-high": "#201f21",
+              "on-tertiary": "#516700",
+              "tertiary-fixed": "#cafd00",
+              "surface": "#0e0e0f",
+              "on-tertiary-fixed": "#3a4a00",
+              "on-primary-fixed": "#004346",
+              "on-primary": "#006165",
+              "error": "#ff716c",
+              "on-secondary-container": "#fff5fc",
+              "surface-variant": "#262627",
+              "primary-fixed-dim": "#00e5ee",
+              "secondary-container": "#9900cf",
+              "outline": "#767576",
+              "on-secondary-fixed-variant": "#8400b3",
+              "surface-container-highest": "#262627",
+              "tertiary": "#f3ffca",
+              "primary-container": "#00f4fe",
+              "surface-bright": "#2c2c2d",
+              "on-secondary": "#390050",
+              "inverse-surface": "#fcf8f9",
+              "error-dim": "#d7383b",
+              "on-surface": "#ffffff",
+              "surface-container-low": "#131314"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(26, 25, 27, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(161, 250, 255, 0.15);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e0f; }
+        ::-webkit-scrollbar-thumb { background: #262627; border-radius: 2px; }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<script src='../config.js'></script></head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen pb-20 overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#0e0e0f] dark:bg-[#0e0e0f] border-b border-[#a1faff]/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#a1faff]">menu</span>
+<h1 class="text-2xl font-bold tracking-tighter text-[#a1faff] drop-shadow-[0_0_8px_rgba(161,250,255,0.3)] font-headline uppercase">KIRAX</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-primary/20 overflow-hidden">
+<img alt="Perfil do Lojista" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAWZgFFN17VYBdpnuduX1DZCNmkSFOwJu8Ndcd2-gnU86xudB4dTD6CsWdAK-pz79ovoCaVtUJQCwH8v4X4g-QCPyV_en5i8iT4Tx7T0bpS1YL6SP5V4GMsNLR2HcoMQKEEwUELi7HTyDrlf97Fs0goYloVgskhepZ8FpJcA-4nt0mM8R3ASeB1H-pjaPL-xvGfY8h2pFS0KP0UhttkcB45oRHoFzJrtLd-V6EP6l7TEt-63h84QFAPizd166QnHZOw5QgL0jO39yk"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-4 space-y-6 max-w-lg mx-auto">
+<!-- Dashboard Header -->
+<section class="flex flex-col space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant font-label">Status: Modo Varejo Ativo</span>
+</div>
+<h2 class="text-3xl font-headline font-bold text-on-surface leading-tight">Padaria Artesanal</h2>
+</section>
+<!-- Orders Section (Real-Time) -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-xs font-semibold uppercase tracking-widest text-primary font-label">Pedidos Ativos (4)</h3>
+<span class="text-[10px] text-on-surface-variant font-mono">ATUALIZAÇÃO_AO_VIVO_02s</span>
+</div>
+<!-- Asymmetric Grid for Orders -->
+<div class="grid grid-cols-1 gap-3">
+<!-- Order Card: Preparing -->
+<div class="surface-container-highest border-l-2 border-secondary p-4 flex justify-between items-center glass-card">
+<div class="space-y-1">
+<p class="text-[10px] font-mono text-secondary">#PED-8821</p>
+<p class="text-sm font-medium">Sourdough Clássico + Latte</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Preparando</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-headline font-bold text-on-surface">R$ 42,50</p>
+<p class="text-[10px] text-on-surface-variant">08:12 min</p>
+</div>
+</div>
+<!-- Order Card: Ready for Delivery -->
+<div class="surface-container border-l-2 border-tertiary p-4 flex justify-between items-center glass-card">
+<div class="space-y-1">
+<p class="text-[10px] font-mono text-tertiary">#PED-8819</p>
+<p class="text-sm font-medium">Croissant Amêndoas (x3)</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings: 'FILL' 1;">moped</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Saiu para Entrega</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-headline font-bold text-on-surface">R$ 58,00</p>
+<p class="text-[10px] text-tertiary font-bold">FINALIZANDO</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Intelligent Menu Section (IA Suggestions) -->
+<section class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">psychology</span>
+<h3 class="text-xs font-semibold uppercase tracking-widest text-primary font-label">Cardápio Inteligente</h3>
+</div>
+<!-- Bento Card for IA Price Suggestion -->
+<div class="bg-gradient-to-br from-surface-container-high to-surface-container-low p-5 border border-primary/10 rounded-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="text-[8px] px-2 py-0.5 bg-primary/20 text-primary border border-primary/30 rounded-full font-bold uppercase tracking-tighter">Insights IA</span>
+</div>
+<div class="space-y-4 relative z-10">
+<div>
+<p class="text-xs text-on-surface-variant">Sugestão de Reajuste: <span class="text-on-surface font-bold">Pão de Campanha</span></p>
+<h4 class="text-2xl font-headline font-bold text-tertiary mt-1">R$ 24,90 <span class="text-xs text-on-surface-variant line-through font-normal">R$ 19,00</span></h4>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Alta demanda detectada no raio de 2km e aumento de 12% no custo da farinha orgânica. Margem otimizada sugerida: <span class="text-tertiary">32%</span>.</p>
+<button id="btn-apply-price" class="w-full bg-gradient-to-r from-primary to-on-primary-container text-background font-bold text-[10px] uppercase py-3 tracking-widest hover:opacity-90 transition-all active:scale-95" style="touch-action: manipulation;">Aplicar Novo Preço</button>
+</div>
+<!-- Background Decorative Element -->
+<div class="absolute -bottom-8 -right-8 w-24 h-24 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+</section>
+<!-- Financial Summary Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant font-label">Resumo Financeiro Semanal</h3>
+<span class="text-[10px] bg-tertiary/10 text-tertiary px-2 py-0.5 rounded-full font-bold">Motor Financeiro v2.0</span>
+</div>
+<div class="surface-container p-4 border border-outline-variant/10 glass-card space-y-4">
+<div class="flex justify-between items-end gap-2 h-20">
+<div class="flex-1 flex flex-col justify-end items-center gap-1">
+<div class="w-full bg-primary/20 rounded-t-sm h-[60%]"></div>
+<span class="text-[8px] text-on-surface-variant">SEG</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-1">
+<div class="w-full bg-primary/40 rounded-t-sm h-[80%]"></div>
+<span class="text-[8px] text-on-surface-variant">TER</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-1">
+<div class="w-full bg-primary/30 rounded-t-sm h-[70%]"></div>
+<span class="text-[8px] text-on-surface-variant">QUA</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-1">
+<div class="w-full bg-primary/100 rounded-t-sm h-[100%] shadow-[0_0_10px_#a1faff]"></div>
+<span class="text-[8px] text-primary font-bold">HOJE</span>
+</div>
+<div class="flex-1 flex flex-col justify-end items-center gap-1">
+<div class="w-full bg-surface-variant rounded-t-sm h-[40%]"></div>
+<span class="text-[8px] text-on-surface-variant">SEX</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline-variant/10">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase">Receita</p>
+<p class="text-sm font-bold text-primary">R$ 14.250,00</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase">Despesa</p>
+<p class="text-sm font-bold text-error">R$ 8.120,00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Management List -->
+<section class="space-y-4 pb-12">
+<div class="flex justify-between items-center">
+<h3 class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant font-label">Gerenciar Produtos</h3>
+<button id="btn-add-item" class="flex items-center gap-1 text-primary text-[10px] font-bold uppercase border-b border-primary/30 pb-0.5" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-[14px] text-secondary">auto_fix</span>
+<span class="material-symbols-outlined text-[14px]">add</span> Novo Item
+                </button>
+</div>
+<div class="space-y-[1px] bg-outline-variant/10 rounded-sm overflow-hidden border border-outline-variant/10">
+<!-- Product Item 1 -->
+<div class="bg-surface-container-low p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex-shrink-0 grayscale opacity-80 border border-outline-variant/20 overflow-hidden">
+<img alt="Baguette Tradicional" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY6LORH-inFBW5y5WrVIQIoEVRCeRp18EOP546hFIyMjSo9LbJOOxwdwpPKz45RsLSeUY7-jm66FwQYsL06_GieKJv75XUekrrT0VOb_59Gs_8moN1vwQLv60dfXM8IvXUSmUJSgAewzOtO2tRSUzZGlab2O9Ylb53aYG-GxGhLVbZOh0Au0KwF2pnuDPja1vbOve7QbpvqEatnANPBz2l8IDBpy-qDs_Gj7cSo9Cb2F6h6DsY-kxt2Qu3O9Ieu3FqV9s60cOksQJ5"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="text-sm font-medium truncate">Baguette Tradicional</h4>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Padaria • 450g</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="text-sm font-mono font-bold">R$ 12,00</p>
+<span class="text-[9px] text-tertiary uppercase font-bold">Em Estoque</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-secondary text-[18px] btn-ai-insight" style="touch-action: manipulation;">psychology</button>
+<button class="material-symbols-outlined text-on-surface-variant btn-edit-item" style="touch-action: manipulation;">edit_note</button>
+</div>
+</div>
+<!-- Product Item 2 -->
+<div class="bg-surface-container p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex-shrink-0 grayscale opacity-80 border border-outline-variant/20 overflow-hidden">
+<img alt="Pain au Chocolat" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARBKt-KInAdhgdmJc43sP0C3oeRIT_T3wg-snYJDmaDT8VvhaOte_i9srKC7jEJFxgN-PfW5hEKotpDfGx9KIUl5lHkPLTnx8EKGTUd0dNmAfH97WL0B1M6IIGP71FJ2hLT_6lsTrfMEy8Th7EgHjwEOpT7b8GvCHjUMsIdLlo-MIPTEiqGUM_73Wc633zLakRSNIGpfLzNPIbY40e5s_sU8dNwW7BfhwwffZsLMUxArBG20P77XU8c-8DLL9ZE5xzWtGLENgdKO7c"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="text-sm font-medium truncate">Pain au Chocolat</h4>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Confeitaria • Unid.</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="text-sm font-mono font-bold">R$ 15,50</p>
+<span class="text-[9px] text-error uppercase font-bold">Baixo Estoque</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-secondary text-[18px] btn-ai-insight" style="touch-action: manipulation;">psychology</button>
+<button class="material-symbols-outlined text-on-surface-variant btn-edit-item" style="touch-action: manipulation;">edit_note</button>
+</div>
+</div>
+<!-- Product Item 3 -->
+<div class="bg-surface-container-low p-4 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex-shrink-0 grayscale opacity-80 border border-outline-variant/20 overflow-hidden">
+<img alt="Latte Macchiato" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu6c4OTa0lj5E4KDezJ58F1S3kQcHMviOBPfjYXiF94dBDKcqJhmgq0j8cxe9FmZRltGCOkCBZ8OR5eX8RMVhVAK9Uqm3oL9IlgK16jWaekO-0xmVOgMzdVzBgcwwxXL-u1cW5CUrwUtDV-F-0lr25vC4s3_8g2uj6oEWbdUrr_pqXPW1GPvFEOtGwzu83pXs0TrvdhvoarjcN1uu0LE5A4ohgH9jPuu5swbCvQuwby94gk9IbcFi10eJQqRzhKwNDQkKrc5b_QEuI"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="text-sm font-medium truncate">Latte Macchiato</h4>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Bebidas • 300ml</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="text-sm font-mono font-bold">R$ 14,00</p>
+<span class="text-[9px] text-tertiary uppercase font-bold">Em Estoque</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-secondary text-[18px] btn-ai-insight" style="touch-action: manipulation;">psychology</button>
+<button class="material-symbols-outlined text-on-surface-variant btn-edit-item" style="touch-action: manipulation;">edit_note</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-16 bg-[#131314]/90 backdrop-blur-md border-t border-[#a1faff]/20">
+<div onclick="navigate('pdv')" class="nav-item flex flex-col items-center justify-center text-slate-500 opacity-60 hover:opacity-100 cursor-pointer" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-xl">point_of_sale</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase mt-0.5">PDV</span>
+</div>
+<div onclick="navigate('crm')" class="nav-item flex flex-col items-center justify-center text-slate-500 opacity-60 hover:opacity-100 cursor-pointer" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-xl">groups</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase mt-0.5">CRM</span>
+</div>
+<div onclick="navigate('menu')" class="nav-item flex flex-col items-center justify-center text-[#a1faff] bg-[#a1faff]/5 rounded-sm py-1 px-4 scale-95 transition-all cursor-pointer" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase mt-0.5">Menu</span>
+</div>
+<div onclick="navigate('config')" class="nav-item flex flex-col items-center justify-center text-slate-500 opacity-60 hover:opacity-100 cursor-pointer" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase mt-0.5">Config</span>
+</div>
+</nav>
+<!-- FAB for Quick Actions -->
+<button id="btn-mic" class="fixed bottom-36 right-6 w-12 h-12 bg-surface-container-highest text-primary rounded-full border border-primary/40 shadow-[0_0_15px_rgba(161,250,255,0.2)] flex items-center justify-center z-40 active:scale-90 transition-transform" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<button id="btn-quick-add" class="fixed bottom-20 right-6 w-14 h-14 bg-gradient-to-br from-primary to-on-primary-container text-background rounded-sm shadow-[0_0_20px_rgba(161,250,255,0.4)] flex items-center justify-center z-40 active:scale-90 transition-transform" style="touch-action: manipulation;">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+
+<script>
+    // Problema 3: Listeners para Varejo
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const empresaId = urlParams.get('empresa_id');
+
+        // Botão Aplicar Preço
+        const btnApply = document.getElementById('btn-apply-price');
+        if (btnApply) btnApply.addEventListener('click', () => {
+            alert("IA: Preço atualizado com sucesso no motor de varejo! 📉");
+        });
+
+        // Botão Novo Item
+        const btnAdd = document.getElementById('btn-add-item');
+        if (btnAdd) btnAdd.addEventListener('click', () => {
+            alert("Varejo: Abrindo formulário de cadastro neural...");
+        });
+
+        // FABs
+        const btnMic = document.getElementById('btn-mic');
+        if (btnMic) btnMic.addEventListener('click', () => alert("Escutando comando de voz para estoque..."));
+
+        const btnQuickAdd = document.getElementById('btn-quick-add');
+        if (btnQuickAdd) btnQuickAdd.addEventListener('click', () => alert("Adição rápida iniciada."));
+
+        // Ícones de cada produto
+        document.querySelectorAll('.btn-ai-insight').forEach(b => {
+            b.addEventListener('click', () => alert("Analisando performance deste item com IA..."));
+        });
+
+        document.querySelectorAll('.btn-edit-item').forEach(b => {
+            b.addEventListener('click', () => alert("Editando metadados do produto."));
+        });
+    });
+
+    function navigate(page) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const empresaId = urlParams.get('empresa_id');
+        
+        if (page === 'crm') {
+            window.location.href = `../crm.html?empresa_id=${empresaId}`;
+        } else {
+            alert(`Navegando para: ${page}`);
+        }
+    }
+</script>
+</body></html>
+
+

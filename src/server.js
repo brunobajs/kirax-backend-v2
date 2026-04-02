@@ -1,7 +1,9 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
+const aiProactiveService = require('./services/aiProactiveService');
 require('dotenv').config();
 
 const authRoutes = require('./routes/auth');
@@ -33,6 +35,9 @@ app.use(cors({
 // Parser de JSON e arquivos
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+// Unificação: Servir arquivos estáticos do frontend
+app.use(express.static(path.join(__dirname, '../public')));
 
 // Rotas da API
 app.use('/api/auth', authRoutes);
@@ -97,7 +102,12 @@ app.use(errorHandler);
 app.listen(PORT, () => {
   console.log(`🚀 Servidor Kirax CRM rodando na porta ${PORT}`);
   console.log(`📊 Ambiente: ${process.env.NODE_ENV}`);
-  console.log(`🌐 Frontend URL: ${process.env.FRONTEND_URL}`);
+  
+  // Iniciar motor de IA Proativa
+  console.log('🤖 Motor de IA Proativa ativado');
+  setInterval(() => {
+    aiProactiveService.runGlobalAnalysis();
+  }, 6 * 60 * 60 * 1000); // A cada 6 horas
 });
 
 module.exports = app;

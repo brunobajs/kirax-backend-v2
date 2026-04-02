@@ -243,4 +243,30 @@ router.post('/followup-suggestions', authenticateToken, async (req, res, next) =
   }
 });
 
+// Obter insights proativos gerados por IA
+router.get('/insights', authenticateToken, async (req, res, next) => {
+  try {
+    const { lida, limit = 5 } = req.query;
+
+    let query = supabase
+      .from('notificacoes_ia')
+      .select('*')
+      .eq('empresa_id', req.user.empresa_id)
+      .order('created_at', { ascending: false })
+      .limit(parseInt(limit));
+
+    if (lida !== undefined) {
+      query = query.eq('lida', lida === 'true');
+    }
+
+    const { data: insights, error } = await query;
+
+    if (error) throw error;
+
+    res.json({ insights });
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;

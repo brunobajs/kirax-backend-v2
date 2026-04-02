@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC_OS | ONBOARDING</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed-variant": "#006266",
+                        "surface-variant": "#262627",
+                        "surface-dim": "#0e0e0f",
+                        "primary-dim": "#00e5ee",
+                        "primary-fixed": "#00f4fe",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-low": "#131314",
+                        "on-secondary-fixed": "#580079",
+                        "on-background": "#ffffff",
+                        "inverse-on-surface": "#565556",
+                        "on-surface": "#ffffff",
+                        "error-dim": "#d7383b",
+                        "background": "#0e0e0f",
+                        "outline": "#767576",
+                        "on-primary-fixed": "#004346",
+                        "on-error": "#490006",
+                        "primary-fixed-dim": "#00e5ee",
+                        "primary-container": "#00f4fe",
+                        "outline-variant": "#484849",
+                        "error-container": "#9f0519",
+                        "surface-container-high": "#201f21",
+                        "on-tertiary-container": "#4a5e00",
+                        "tertiary-dim": "#beee00",
+                        "surface-tint": "#a1faff",
+                        "secondary-dim": "#bb00fc",
+                        "on-secondary": "#390050",
+                        "surface-container": "#1a191b",
+                        "inverse-surface": "#fcf8f9",
+                        "surface-container-highest": "#262627",
+                        "secondary-fixed": "#f1c1ff",
+                        "secondary": "#d674ff",
+                        "surface-bright": "#2c2c2d",
+                        "on-error-container": "#ffa8a3",
+                        "tertiary-fixed": "#cafd00",
+                        "tertiary": "#f3ffca",
+                        "secondary-container": "#9900cf",
+                        "on-tertiary-fixed-variant": "#526900",
+                        "on-secondary-fixed-variant": "#8400b3",
+                        "on-surface-variant": "#adaaab",
+                        "on-primary-container": "#00575b",
+                        "on-tertiary": "#516700",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed": "#3a4a00",
+                        "surface": "#0e0e0f",
+                        "primary": "#a1faff",
+                        "secondary-fixed-dim": "#eaaeff",
+                        "tertiary-fixed-dim": "#beee00",
+                        "on-primary": "#006165",
+                        "inverse-primary": "#006a6e",
+                        "tertiary-container": "#cafd00",
+                        "on-secondary-container": "#fff5fc"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(26, 25, 27, 0.6);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(161, 250, 255, 0.2);
+        }
+        .pulse-animation {
+            box-shadow: 0 0 0 0 rgba(161, 250, 255, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(161, 250, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(161, 250, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(161, 250, 255, 0); }
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #a1faff, transparent);
+            position: absolute;
+            top: 0;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src='../config.js'></script></head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#0e0e0f] bg-opacity-80 backdrop-blur-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#a1faff]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<h1 class="text-xl font-bold tracking-tighter text-[#a1faff] drop-shadow-[0_0_8px_rgba(161,250,255,0.4)] font-headline uppercase">KINETIC_OS</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-surface-container-highest border border-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close up profile avatar of a tech executive in a dark futuristic setting with cyan rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA2Thtq7IFgbysQMwDfJ8c-WV-K3yRbNt_-6afDwdZoCJXUcxKl6frLWWHsu6wCEhuiDJ3gxDtgdOMUSuX92cFmgq93X_PJDfZOCxjdcisK6QJsq4fHT6Sm6UvVUHnl9WPRcRDYmmEiBEXqg3l8dDV6gHBqZe9CR0kkWYlI5yJ3s737xIbqNif8RKMTO9OthqMiXy1dUmm5bCLlNO3AEEANStQ-Q2b4kQ9mgtQYmjCyyB5N4pZnbloeoArJWKqipxtEPKE9tht2WzW"/>
+</div>
+</div>
+</header>
+<div class="bg-gradient-to-r from-transparent via-[#1a191b] to-transparent h-[1px] w-full fixed top-16 z-50"></div>
+<main class="pt-24 pb-12 px-4 md:px-8 max-w-6xl mx-auto relative">
+<!-- Background Decorative Element -->
+<div class="absolute top-0 right-0 -z-10 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]"></div>
+<!-- 1. Welcome Header -->
+<section class="mb-12 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-[0.2em] uppercase font-headline">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                SISTEMA OPERACIONAL ATIVO
+            </div>
+<h2 class="text-4xl md:text-6xl font-black font-headline tracking-tighter leading-none text-on-surface">
+                BEM-VINDO AO <span class="text-primary italic">KINETIC_OS</span>.<br/>
+                VAMOS CONFIGURAR SUA INTELIGÊNCIA.
+            </h2>
+<p class="text-on-surface-variant max-w-2xl font-light tracking-tight">
+                Alimente o núcleo com seus dados brutos. Nossa IA processará sua estrutura de vendas, leads e fluxos de trabalho para criar um ecossistema CRM personalizado em segundos.
+            </p>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Data Ingestion & IA Prompt -->
+<div class="lg:col-span-7 space-y-6">
+<!-- 2. File Ingestion Area -->
+<div class="surface-container rounded-lg p-6 relative overflow-hidden group border border-white/5 transition-all hover:border-primary/20">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">database</span>
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase">INGESTÃO DE DADOS ESTRUTURADOS</h3>
+</div>
+<span class="text-[10px] text-on-surface-variant font-mono">SUPORTA: .PDF, .CSV, .XLSX</span>
+</div>
+<div class="border-2 border-dashed border-outline-variant/30 rounded-md p-10 flex flex-col items-center justify-center bg-surface-container-low transition-colors hover:bg-surface-container-highest cursor-pointer group/upload relative">
+<div class="scanline"></div>
+<span class="material-symbols-outlined text-4xl text-outline-variant group-hover/upload:text-primary transition-colors mb-4">cloud_upload</span>
+<p class="text-on-surface font-medium text-center">Arraste seus arquivos para a Obsidian</p>
+<p class="text-on-surface-variant text-xs mt-1">ou clique para navegar nos volumes locais</p>
+</div>
+<!-- Selected Files List -->
+<div class="mt-6 space-y-2">
+<div class="flex items-center justify-between p-3 bg-surface-container-highest rounded-sm border-l-2 border-tertiary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm">description</span>
+<div>
+<p class="text-xs font-bold text-on-surface">relatorio_vendas_q3.csv</p>
+<p class="text-[10px] text-on-surface-variant">4.2 MB • PRONTO PARA PROCESSAR</p>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-highest rounded-sm border-l-2 border-primary">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm">table_chart</span>
+<div>
+<p class="text-xs font-bold text-on-surface">leads_premium_2024.xlsx</p>
+<p class="text-[10px] text-on-surface-variant">1.8 MB • INDEXANDO...</p>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 3. IA Prompt / Multimodal Input -->
+<div class="surface-container rounded-lg p-6 border border-white/5 transition-all hover:border-secondary/20">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary text-xl">psychology</span>
+<h3 class="font-headline font-bold text-sm tracking-widest uppercase">CONFIGURAÇÃO VIA LINGUAGEM NATURAL</h3>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none rounded-md p-4 text-sm text-on-surface placeholder:text-on-surface-variant focus:ring-1 focus:ring-secondary/40 resize-none" placeholder="Ex: 'Importe leads deste link e priorize empresas do setor de tecnologia com faturamento acima de 1M...'" rows="4"></textarea>
+<div class="absolute bottom-4 right-4 flex items-center gap-3">
+<button class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-secondary transition-all hover:scale-110 active:scale-95 pulse-animation">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="bg-gradient-to-br from-secondary to-secondary-container px-6 py-2 rounded-sm text-on-secondary font-headline font-bold text-xs tracking-widest uppercase hover:shadow-[0_0_15px_rgba(214,116,255,0.4)] transition-all active:scale-95">
+                                EXECUTAR
+                            </button>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-tighter mr-2 self-center">Sugestões:</span>
+<button class="px-3 py-1 bg-surface-container-highest rounded-sm text-[10px] text-on-surface hover:bg-secondary/10 hover:text-secondary transition-colors">Extrair leads de LinkedIn</button>
+<button class="px-3 py-1 bg-surface-container-highest rounded-sm text-[10px] text-on-surface hover:bg-secondary/10 hover:text-secondary transition-colors">Configurar Pipeline Kanban</button>
+<button class="px-3 py-1 bg-surface-container-highest rounded-sm text-[10px] text-on-surface hover:bg-secondary/10 hover:text-secondary transition-colors">Mapear Campos CSV</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Feedback & Status -->
+<div class="lg:col-span-5 space-y-6">
+<!-- 4. Visual Processing Feedback -->
+<div class="surface-container-low rounded-lg p-8 border border-primary/10 flex flex-col h-full items-center justify-center text-center relative overflow-hidden min-h-[400px]">
+<!-- Abstract IA Core Visual -->
+<div class="relative w-48 h-48 mb-8">
+<div class="absolute inset-0 rounded-full border border-primary/20 animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute inset-4 rounded-full border border-secondary/20 animate-[spin_7s_linear_infinite_reverse]"></div>
+<div class="absolute inset-8 rounded-full border border-tertiary/20 animate-[spin_15s_linear_infinite]"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-16 h-16 rounded-xl bg-gradient-to-tr from-primary to-secondary p-[1px]">
+<div class="w-full h-full bg-surface-container-lowest rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-primary drop-shadow-[0_0_10px_rgba(161,250,255,0.8)]">hub</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-2 w-full max-w-xs">
+<div class="flex justify-between text-[10px] font-mono text-primary uppercase tracking-widest">
+<span>Sincronizando Core</span>
+<span>64%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[64%] shadow-[0_0_10px_rgba(161,250,255,1)]"></div>
+</div>
+</div>
+<div class="mt-8 space-y-4 w-full">
+<div class="flex items-center gap-4 text-left p-3 rounded bg-surface-container/40">
+<span class="material-symbols-outlined text-tertiary animate-pulse">check_circle</span>
+<div>
+<p class="text-[10px] font-bold text-on-surface tracking-wide uppercase">Volume Arquivos</p>
+<p class="text-[10px] text-on-surface-variant font-mono">2 DETECTADOS • VERIFICADOS</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-left p-3 rounded bg-surface-container/40 border-l-2 border-primary">
+<span class="material-symbols-outlined text-primary">sync</span>
+<div>
+<p class="text-[10px] font-bold text-on-surface tracking-wide uppercase">Mapeamento Neural</p>
+<p class="text-[10px] text-on-surface-variant font-mono">IDENTIFICANDO CAMPOS DE CRM...</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-left p-3 rounded bg-surface-container/40 opacity-40">
+<span class="material-symbols-outlined text-outline">pending</span>
+<div>
+<p class="text-[10px] font-bold text-on-surface tracking-wide uppercase">Geração de Dashboard</p>
+<p class="text-[10px] text-on-surface-variant font-mono">AGUARDANDO FINALIZAÇÃO...</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Next Action -->
+<button class="w-full h-16 bg-surface-container border border-primary/30 rounded-lg flex items-center justify-center gap-4 group transition-all hover:bg-primary hover:text-on-primary">
+<span class="font-headline font-black text-lg tracking-[0.1em] uppercase">FINALIZAR CONFIGURAÇÃO</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- System Footer Metadata -->
+<footer class="mt-16 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-white/5 pt-8">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Latência de Ingestão</span>
+<span class="text-xs font-mono text-tertiary">14ms / SECURE_TUNNEL</span>
+</div>
+<div class="h-8 w-px bg-white/5"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Encriptação Neural</span>
+<span class="text-xs font-mono text-secondary">AES-512_KINETIC</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">Imagens Geradas por IA Ativas</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container-highest"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-primary/20"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-secondary/20"></div>
+</div>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-4 md:hidden bg-[#0e0e0f]/90 backdrop-blur-xl border-t border-[#1a191b]">
+<div class="flex flex-col items-center justify-center text-[#a1faff] drop-shadow-[0_0_10px_rgba(161,250,255,0.5)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#262627]">
+<span class="material-symbols-outlined">sensors</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#262627]">
+<span class="material-symbols-outlined">settings_input_component</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#262627]">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</nav>
+</body></html>
+
+

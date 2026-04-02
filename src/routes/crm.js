@@ -443,14 +443,56 @@ router.get('/expenses', authenticateToken, async (req, res, next) => {
 // Gestão de Cargas (Proxy para Logística)
 router.get('/cargas', authenticateToken, async (req, res, next) => {
   try {
-    const { data: loads, error } = await supabase
+    const { data: cargas, error } = await supabase
       .from('cargas')
       .select('*')
       .eq('empresa_id', req.user.empresa_id)
       .order('updated_at', { ascending: false });
 
     if (error) throw error;
-    res.json({ loads });
+    res.json({ cargas });  // Corrigido: era { loads }, frontend espera { cargas }
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Campanhas de Marketing
+router.get('/campaigns', authenticateToken, async (req, res, next) => {
+  try {
+    const { data: campaigns, error } = await supabase
+      .from('campanhas')
+      .select('*')
+      .eq('empresa_id', req.user.empresa_id)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    res.json({ campaigns: campaigns || [] });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/campaigns', authenticateToken, async (req, res, next) => {
+  try {
+    const { nome, mensagem, canal } = req.body;
+    if (!nome || !mensagem) {
+      return res.status(400).json({ error: 'nome e mensagem são obrigatórios' });
+    }
+    const { data, error } = await supabase
+      .from('campanhas')
+      .insert({
+        nome,
+        mensagem,
+        canal: canal || 'whatsapp',
+        empresa_id: req.user.empresa_id,
+        status: 'ativa',
+        created_at: new Date().toISOString()
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+    res.status(201).json({ campaign: data });
   } catch (error) {
     next(error);
   }
